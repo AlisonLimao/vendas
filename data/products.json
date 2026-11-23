@@ -1,176 +1,8 @@
 {
-  "generated_at": "2026-11-23T09:11:22Z",
+  "generated_at": "2026-11-23T09:41:46Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 6,
+  "total": 2,
   "products": [
-    {
-      "id": "1f1a2dcd-3720-4a9f-b4d1-4fb7949ee934",
-      "title": "Blusa de Tricô Bordô com Estampa de Ursinho",
-      "description": "Blusa feminina em tricô na cor bordô, com modelagem ajustada, manga curta e gola redonda. O destaque fica por conta da estampa frontal de ursinho, que traz um visual delicado e moderno. Uma peça versátil, confortável e estilosa para compor looks casuais no dia a dia.",
-      "category": {
-        "slug": "blusa",
-        "name": "Blusa",
-        "group": {
-          "slug": "moda_e_malharia",
-          "name": "Moda e Malharia"
-        }
-      },
-      "price": "15.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "pronta_entrega",
-      "quantity": 30,
-      "days_since_confirmation": 14,
-      "seller_name": "Ana Maria",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/1f1a2dcd-3720-4a9f-b4d1-4fb7949ee934.jpg",
-      "images": [
-        "assets/products/1f1a2dcd-3720-4a9f-b4d1-4fb7949ee934.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/1f1a2dcd-3720-4a9f-b4d1-4fb7949ee934.webp",
-      "offer_owner_name": "Ana Maria",
-      "authorization_confirmed": true,
-      "supplier_slug": "ana-maria-65dc1758",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Ana Maria",
-        "link": "https://wa.me/5535992688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Blusa%20de%20Tric%C3%B4%20Bord%C3%B4%20com%20Estampa%20de%20Ursinho%22%0APre%C3%A7o%3A%20R%24%2015%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/1f1a2dcd-3720-4a9f-b4d1-4fb7949ee934/"
-      }
-    },
-    {
-      "id": "c32621ec-0751-414f-a092-63d5a5c13bdf",
-      "title": "Dragões Articulados 3D – Gamer e Floral",
-      "description": "Dragões articulados produzidos em impressão 3D, com movimentos flexíveis e acabamento detalhado. Disponíveis em dois modelos: Gamer, nas cores branco, preto e azul, e Floral, nas cores branco e rosa. Peças decorativas e colecionáveis, ideais para presente ou decoração. Valor: R$ 40,00 cada.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "40.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "pronta_entrega",
-      "quantity": 10,
-      "days_since_confirmation": 14,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/c32621ec-0751-414f-a092-63d5a5c13bdf.jpg",
-      "images": [
-        "assets/products/c32621ec-0751-414f-a092-63d5a5c13bdf.jpg",
-        "assets/products/c32621ec-0751-414f-a092-63d5a5c13bdf-2.jpg",
-        "assets/products/c32621ec-0751-414f-a092-63d5a5c13bdf-3.jpg",
-        "assets/products/c32621ec-0751-414f-a092-63d5a5c13bdf-4.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/c32621ec-0751-414f-a092-63d5a5c13bdf.webp",
-      "image_thumbs": [
-        "assets/products/thumb/c32621ec-0751-414f-a092-63d5a5c13bdf.webp",
-        "assets/products/thumb/c32621ec-0751-414f-a092-63d5a5c13bdf-2.webp",
-        "assets/products/thumb/c32621ec-0751-414f-a092-63d5a5c13bdf-3.webp",
-        "assets/products/thumb/c32621ec-0751-414f-a092-63d5a5c13bdf-4.webp"
-      ],
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Drag%C3%B5es%20Articulados%203D%20%E2%80%93%20Gamer%20e%20Floral%22%0APre%C3%A7o%3A%20R%24%2040%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/c32621ec-0751-414f-a092-63d5a5c13bdf/"
-      }
-    },
-    {
-      "id": "75fbc39b-b454-458c-bb19-a7f8b31cd040",
-      "title": "Roldanas Redutoras de Atrito para Stoll",
-      "description": "Roldanas redutoras de atrito desenvolvidas e comercializadas pela Imprima 3D. Reduzem a tensão nas antenas laterais, melhorando o desempenho e ajudando a diminuir perdas causadas pelo atrito. Produto testado em empresas de Monte Sião.\nGuias 4 e 5: R$ 70,00 cada 140,0 o par | Guias 3 e 6: R$ 85,00 cada 170,00 o par.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "180.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "pronta_entrega",
-      "quantity": 20,
-      "days_since_confirmation": 14,
-      "seller_name": "imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/75fbc39b-b454-458c-bb19-a7f8b31cd040.jpg",
-      "images": [
-        "assets/products/75fbc39b-b454-458c-bb19-a7f8b31cd040.jpg",
-        "assets/products/75fbc39b-b454-458c-bb19-a7f8b31cd040-2.jpg",
-        "assets/products/75fbc39b-b454-458c-bb19-a7f8b31cd040-3.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/75fbc39b-b454-458c-bb19-a7f8b31cd040.webp",
-      "image_thumbs": [
-        "assets/products/thumb/75fbc39b-b454-458c-bb19-a7f8b31cd040.webp",
-        "assets/products/thumb/75fbc39b-b454-458c-bb19-a7f8b31cd040-2.webp",
-        "assets/products/thumb/75fbc39b-b454-458c-bb19-a7f8b31cd040-3.webp"
-      ],
-      "offer_owner_name": "imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Roldanas%20Redutoras%20de%20Atrito%20para%20Stoll%22%0APre%C3%A7o%3A%20R%24%20180%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/75fbc39b-b454-458c-bb19-a7f8b31cd040/"
-      }
-    },
-    {
-      "id": "d49dee1e-27fa-4b23-9ed0-9f887a55b1fb",
-      "title": "Calça Feminina em Modal Canelado Reta",
-      "description": "Calça feminina em modal canelado, com cintura alta, cós largo e modelagem reta. A textura vertical alonga visualmente a peça e traz um caimento elegante, confortável e versátil, ideal para produções casuais ou mais arrumadas. Consulte cores e disponibilidade pelo WhatsApp ou Telegram.",
-      "category": {
-        "slug": "calca",
-        "name": "Calça",
-        "group": {
-          "slug": "moda_e_malharia",
-          "name": "Moda e Malharia"
-        }
-      },
-      "price": "30.00",
-      "minimum_order": 6,
-      "offer_type": "atacado",
-      "availability": "pronta_entrega",
-      "quantity": 20,
-      "days_since_confirmation": 14,
-      "seller_name": "Ana maria",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb.jpg",
-      "images": [
-        "assets/products/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb.webp",
-      "offer_owner_name": "Ana maria",
-      "authorization_confirmed": true,
-      "supplier_slug": "ana-maria-65dc1758",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Ana maria",
-        "link": "https://wa.me/5535992688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Cal%C3%A7a%20Feminina%20em%20Modal%20Canelado%20Reta%22%0APre%C3%A7o%3A%20R%24%2030%2C00%20%28m%C3%ADn.%206%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb/"
-      }
-    },
     {
       "id": "615283d7-5961-4308-8310-732d2863aa1e",
       "title": "Vestido Longo de Alças com Decote V Rendado",
@@ -252,21 +84,10 @@
     {
       "slug": "moda_e_malharia",
       "name": "Moda e Malharia",
-      "total": 4,
-      "products": [
-        "615283d7-5961-4308-8310-732d2863aa1e",
-        "37af510b-2728-4643-916a-7cca3d8d0735",
-        "1f1a2dcd-3720-4a9f-b4d1-4fb7949ee934",
-        "d49dee1e-27fa-4b23-9ed0-9f887a55b1fb"
-      ]
-    },
-    {
-      "slug": "impressao_3d",
-      "name": "Impressão 3D",
       "total": 2,
       "products": [
-        "c32621ec-0751-414f-a092-63d5a5c13bdf",
-        "75fbc39b-b454-458c-bb19-a7f8b31cd040"
+        "615283d7-5961-4308-8310-732d2863aa1e",
+        "37af510b-2728-4643-916a-7cca3d8d0735"
       ]
     }
   ],
@@ -274,11 +95,6 @@
     {
       "slug": "moda_e_malharia",
       "name": "Moda e Malharia",
-      "total": 4
-    },
-    {
-      "slug": "impressao_3d",
-      "name": "Impressão 3D",
       "total": 2
     }
   ]
