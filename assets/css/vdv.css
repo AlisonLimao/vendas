@@ -1772,3 +1772,88 @@ body[data-page="fornecedor"] .action-grid .btn {
 @media (prefers-reduced-motion: reduce) {
   .card:hover, .card { transform: none !important; transition: none !important; }
 }
+
+/* VDV-203.4.18 - Barra comercial universal */
+
+@media (max-width: 767px) {
+
+  body[data-page="produto"] .vdv-sticky-dual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem .6rem;
+    padding: .65rem .9rem
+      calc(.65rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .vdv-sticky-dual .sticky-price {
+    font-size: 1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .vdv-sticky-min {
+    font-size: .78rem;
+    text-align: right;
+    color: var(--vdv-text-muted);
+  }
+
+  .vdv-sticky-dual .sticky-cta {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: .6rem .4rem;
+    justify-content: center;
+    font-size: .9rem;
+    color: #fff;
+  }
+
+  .vdv-sticky-dual .sticky-cta.tg {
+    background: #07638f;
+  }
+
+  .vdv-sticky-dual .sticky-cta.wa {
+    background: #08743b;
+  }
+
+  .vdv-sticky-dual .sticky-cta:focus-visible {
+    outline: 3px solid var(--vdv-text);
+    outline-offset: 3px;
+  }
+
+  body[data-page="produto"]:has(.vdv-sticky-dual) main {
+    padding-bottom: calc(
+      9rem + env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  html:has(.vdv-sticky-dual) {
+    scroll-padding-bottom: calc(
+      9rem + env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+@media (min-width: 768px) {
+  .vdv-sticky-dual {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+
+  body[data-page="produto"]
+  .vdv-sticky-dual[hidden] {
+    display: none;
+  }
+
+  .vdv-sticky-dual:not(:has(.vdv-sticky-min))
+  .sticky-price {
+    grid-column: 1 / -1;
+  }
+
+  .vdv-sticky-dual
+  .sticky-cta:only-of-type {
+    grid-column: 1 / -1;
+  }
+}

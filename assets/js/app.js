@@ -326,7 +326,7 @@
       : raw;
   }
 
-  function priceLine(p, html) {
+  function priceLine(p, html, includeMinimum) {
     var t = offerType(p);
     var temPreco = p.price != null && p.price !== "" && isFinite(Number(p.price));
     var preco = temPreco ? "R$ " + fmtMoney(p.price) : "";
@@ -337,7 +337,7 @@
     var sufixo = temPreco ? saleUnitSufixo(p) : "";
     if (sufixo) {
       var linha = preco + " / " + sufixo;
-      if (p.minimum_order > 1)
+      if (includeMinimum !== false && p.minimum_order > 1)
         linha += nota("Mínimo: " + p.minimum_order + " " + sufixo);
       return linha;
     }
@@ -353,7 +353,7 @@
     // atacado (default): preço por peça + pedido mínimo (só quando > 1).
     if (!temPreco) return "Preço sob consulta";
     var linha = preco + " / peça";
-    if (p.minimum_order > 1) linha += nota("Mínimo: " + p.minimum_order + " peças");
+    if (includeMinimum !== false && p.minimum_order > 1) linha += nota("Mínimo: " + p.minimum_order + " peças");
     return linha;
   }
 
@@ -1821,36 +1821,99 @@
       // VDV-20260905-03 — canal de denúncia (payload denuncia_<uuid> no bot).
       '<p class="prod-report"><a href="#" id="report-link">🚩 Denunciar este anúncio</a></p>';
 
-    // R6 (VDV-20260923-01, mestre item 20) — sticky do produto no mobile:
-    // PREÇO + WHATSAPP sempre acessíveis durante a rolagem. Usa o mesmo
-    // canal autorizado do bloco de contato — WhatsApp do anunciante ou do
-    // dono assistido; sem WhatsApp, deep link do bot ("Falar com o vendedor").
-    // Escondida ≥768px no CSS (no desktop o CTA fica no fluxo).
+    // VDV-203.4.18: barra comercial mobile.
+    // Preserva os canais autorizados e a telemetria existente.
     var stickyEl = $("prod-sticky");
+
     if (stickyEl) {
-      var stickyWaLink = (cc && cc.tipo === "whatsapp" && cc.link)
-        ? cc.link
-        : (product.whatsapp && product.whatsapp.link ? product.whatsapp.link : "");
-      stickyEl.innerHTML =
-        '<span class="sticky-price">' + fmtPrice(product) + "</span>" +
-        (stickyWaLink
-          ? '<a class="btn-channel wa sticky-cta" target="_blank" rel="noopener" href="' +
-            esc(stickyWaLink) + '">' + ICON_WHATSAPP + "<span>WhatsApp</span></a>"
-          : '<a class="btn-channel tg sticky-cta" href="' +
-            esc(deepLink("interesse", product)) + '">' + ICON_TELEGRAM +
-            "<span>Falar com o vendedor</span></a>");
-      stickyEl.hidden = false;
-      // R12 (VDV-20260924-01, mestre item 45): o sticky é o maior CTA do
-      // mobile — o clique no canal dele entra no mesmo par contact_click +
-      // canal específico (whatsapp_click/telegram_click) dos blocos acima.
-      var stickyCta = stickyEl.querySelector(".sticky-cta");
-      if (stickyCta) {
-        var stickyChannel = stickyCta.classList.contains("wa") ? "whatsapp" : "telegram";
-        stickyCta.addEventListener("click", function () {
-          telemetria("contact_click", { product: product.id, channel: stickyChannel });
-          telemetria(stickyChannel + "_click", { product: product.id });
+
+      var stickyLinks = [];
+
+      if (assisted) {
+        if (cc && cc.link &&
+            (cc.tipo === "whatsapp" || cc.tipo === "telegram")) {
+          stickyLinks.push({
+            channel: cc.tipo === "whatsapp" ? "wa" : "tg",
+            link: cc.link
+          });
+        } else {
+          stickyLinks.push({
+            channel: "tg",
+            link: deepLink("interesse", product)
+          });
+        }
+      } else {
+        stickyLinks.push({
+          channel: "tg",
+          link: product.telegram_contact &&
+                product.telegram_contact.link
+            ? product.telegram_contact.link
+            : deepLink("interesse", product)
         });
+
+        if (product.whatsapp && product.whatsapp.link) {
+          stickyLinks.push({
+            channel: "wa",
+            link: product.whatsapp.link
+          });
+        }
       }
+
+      var stickyMinimum = "";
+
+      if (!isPecaUnica && product.minimum_order > 1) {
+        stickyMinimum =
+          '<span class="vdv-sticky-min">Pedido mín.: ' +
+          esc(String(product.minimum_order)) + " " +
+          esc(saleUnitSufixo(product) || "un") +
+          "</span>";
+      }
+
+      stickyEl.classList.add("vdv-sticky-dual");
+
+      stickyEl.innerHTML =
+        '<span class="sticky-price">' +
+        priceLine(product, true, false) + "</span>" +
+        stickyMinimum +
+        stickyLinks.map(function (item) {
+
+          var wa = item.channel === "wa";
+
+          return '<a class="btn-channel ' +
+            item.channel +
+            ' sticky-cta" target="_blank" rel="noopener" href="' +
+            esc(item.link) + '">' +
+            (wa ? ICON_WHATSAPP : ICON_TELEGRAM) +
+            "<span>" +
+            (wa ? "WhatsApp" : "Telegram") +
+            "</span></a>";
+
+        }).join("");
+
+      stickyEl.hidden = false;
+
+      Array.prototype.forEach.call(
+        stickyEl.querySelectorAll(".sticky-cta"),
+        function (stickyCta) {
+
+          var stickyChannel =
+            stickyCta.classList.contains("wa")
+              ? "whatsapp" : "telegram";
+
+          stickyCta.addEventListener("click", function () {
+
+            telemetria("contact_click", {
+              product: product.id,
+              channel: stickyChannel
+            });
+
+            telemetria(stickyChannel + "_click", {
+              product: product.id
+            });
+
+          });
+        }
+      );
     }
 
     // VDV-20260916-04: preenche "Continue explorando" (reusa cardEl/fill).

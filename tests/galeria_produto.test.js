@@ -17,7 +17,7 @@ const root = path.join(__dirname, "..");
 const js = fs.readFileSync(path.join(root, "assets", "js", "app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "assets", "css", "vdv.css"), "utf8");
 const exporter = fs.readFileSync(
-  path.join(root, "..", "projeto_telegram", "scripts", "export_catalogo_web.py"),
+  process.env.VDV_EXPORTER || path.join(root, "..", "projeto_telegram", "scripts", "export_catalogo_web.py"),
   "utf8"
 );
 
