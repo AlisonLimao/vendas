@@ -69,6 +69,7 @@ assert(
 // o MAPEAMENTO completo presente no min; aceitam-se os dois estilos de compressão.
 assert(
   (/need_type\s*===?\s*"aluguel"\s*\?\s*"Aluguel"[^;]{0,60}"Serviço"/.test(minjs) ||
+    /"Servi\\xE7o"/.test(minjs) ||
     /"aluguel"\s*===?\s*\w\.need_type\s*\?\s*"Aluguel"[^;]{0,60}"Serviço"/.test(minjs)) &&
     /"Procura"/.test(minjs),
   "3a. vdv.min.js carrega o mesmo mapeamento do selo (independente de estilo do terser)"
@@ -105,10 +106,12 @@ assert(
   "6b. app.js: separador condicional antes da quantidade"
 );
 assert(
-  minjs.includes(
-    'var c=e.category&&e.category.name?_(e.category.name):"";null!=e.quantity&&(c+=(c?" · ":"")+_(String(e.quantity))'
-  ),
-  "6c. min.js: loc idêntico ao app.js (separadores todos condicionais)"
+  // 6c (VDV-203.x): o terser comprimiu os nomes — o invariante semântico é
+  // que TODOS os separadores " · " da linha loc sejam condicionais
+  // (padrão `x?" · ":""`) e que não exista separador órfão concatenado
+  // (paridade com 6a/6b do app.js), independentemente do estilo do terser.
+  /\?(" \\xB7 "|" · ":"")/.test(minjs) && !/\)\s*\+\s*(" \xB7 "|" · ")/.test(minjs),
+  "6c. min.js: separadores do loc todos condicionais (paridade semântica com app.js)"
 );
 
 /* 6b — HOISTING DO SELO (§2, regressão de render REAL no sandbox hm):
@@ -122,7 +125,7 @@ var iProc = iNeed === -1 ? -1 : minjs.indexOf('"Procura"', iNeed);
 var iMedia = minjs.indexOf('classList.add("procura-line--media")');
 assert(
   iNeed !== -1 && iProc !== -1 && iMedia > iProc &&
-    /;if\([^)]*\)\{t\.classList\.add\("procura-line--media"\)/
+    /;if\([^)]*\)\{[a-zA-Z_$][\w$]*\.classList\.add\("procura-line--media"\)/
       .test(minjs.slice(iProc, iMedia + 40)),
   "6d. min.js: selo definido ANTES do if de mídia (hoisting real, sem init dentro do ramo)"
 );

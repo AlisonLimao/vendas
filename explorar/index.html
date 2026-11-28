@@ -172,6 +172,8 @@
     <link rel="preconnect" href="https://www.termsfeed.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <link rel="stylesheet" href="../assets/css/vdv.min.css?v=20261107-3">
+<link rel="stylesheet" href="../assets/css/vdv-layout.css">
+<script defer src="../assets/js/vdv-filters.js"></script>
 </head>
 <body data-page="explorar">
   <header class="topbar" id="top">
@@ -184,6 +186,7 @@
     </a>
     <nav class="topnav" aria-label="Navegação principal">
       <a href="../explorar/" data-nav="explorar">Explorar</a>
+      <a href="../favoritos/" data-nav="favoritos">Favoritos</a>
       <a href="../#procura" data-nav="procura">Procura</a>
       <a href="../como-funciona.html">Como funciona</a>
     </nav>
@@ -197,16 +200,16 @@
          que têm dados), ordenação, contagem, chips ativos removíveis,
          grid padrão e zero-result com caminhos. -->
     <h1>Explorar a vitrine</h1>
-    <p class="hero-sub">Todo o catálogo do VDV em um só lugar — busque, filtre e fale direto com quem vende.</p>
+    <p class="hero-sub">Encontre produtos e fornecedores.</p>
 
     <!-- VDV-20261010-02 (F2) — a busca de /explorar/ é compartilhável: form
          GET nativo (sem JS funciona o submit; o JS prefill ?q= na entrada,
          F4). Sem name= o input não participaria da submissão. -->
     <form action="./" method="get">
       <div class="searchbar">
-        <input id="search" name="q" type="search" placeholder="O que você procura? Ex.: blusa de inverno"
+        <input id="search" name="q" type="search" placeholder="Buscar produtos"
                autocomplete="off" aria-label="Buscar produto"
-               role="combobox" aria-haspopup="listbox" aria-expanded="false"
+               role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false"
                aria-controls="x-sg">
       <!-- Fatia 50 (VDV-20261003-06, mestre §15) — sugestões durante a
            digitação (produtos/categorias do JSON já carregado). -->
@@ -221,24 +224,43 @@
          do products.json; vazio sem JS (o catálogo estático segue abaixo). -->
     <div class="cat-row x-cats" id="x-cats" role="group" aria-label="Categorias"></div>
 
-    <div class="filter-bar">
+
+<button type="button"
+        id="x-filter-toggle"
+        class="x-filter-toggle"
+        aria-expanded="true"
+        aria-controls="x-filter-panel"
+        hidden>
+  Filtros
+</button>
+
+<div class="filter-bar" id="x-filter-panel">
+
+      <h2 class="x-filter-heading">Filtrar ofertas</h2>
+      <label class="x-filter-label" for="x-grupo">Categoria</label>
       <select id="x-grupo" aria-label="Filtrar por categoria">
         <option value="">Todas as categorias</option>
       </select>
+      <label class="x-filter-label" for="x-sub">Subcategoria</label>
       <select id="x-sub" aria-label="Filtrar por subcategoria" disabled>
         <option value="">Todas as subcategorias</option>
       </select>
+      <label class="x-filter-label" for="x-tipo">Tipo de oferta</label>
       <select id="x-tipo" aria-label="Filtrar por tipo de oferta">
         <option value="">Todo tipo de oferta</option>
       </select>
-      <select id="x-ordem" aria-label="Ordenar resultados">
-        <option value="recentes">Mais recentes</option>
-        <option value="preco">Menor preço</option>
-      </select>
+
       <button type="button" class="chip" id="x-avail" aria-pressed="false">⚡ Pronta entrega</button>
     </div>
 
-    <p id="x-count" class="status" role="status"></p>
+    <div class="x-results-toolbar">
+<p id="x-count" class="status" role="status"></p>
+<div class="x-sort"><label class="x-filter-label" for="x-ordem">Ordenação</label>
+      <select id="x-ordem" aria-label="Ordenar resultados">
+        <option value="recentes">Mais recentes</option>
+        <option value="preco">Menor preço</option>
+      </select></div>
+</div>
     <div class="chips chips-ativos" id="x-chips"></div>
 
     <div class="grid" id="x-grid"></div>
@@ -307,10 +329,10 @@
   </footer>
 
   <nav class="bottombar" aria-label="Navegação do celular">
-    <a href="../" id="bb-inicio"><span class="bb-ico" aria-hidden="true">🏠</span>Início</a>
-    <a href="./" id="bb-explorar" aria-current="page"><span class="bb-ico" aria-hidden="true">🔎</span>Explorar</a>
-    <a href="../favoritos/" id="bb-favoritos"><span class="bb-ico" aria-hidden="true">❤️</span>Favoritos</a>
-    <a href="../#procura" id="bb-procura"><span class="bb-ico" aria-hidden="true">💬</span>Procura</a>
+    <a href="../" id="bb-inicio"><span class="bb-ico" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></svg></span>Início</a>
+    <a href="./" id="bb-explorar" aria-current="page"><span class="bb-ico" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>Explorar</a>
+    <a href="../favoritos/" id="bb-favoritos"><span class="bb-ico" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 8.6c0 4.1-5 7.7-8.8 11.4C8.2 16.3 3.2 12.7 3.2 8.6a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/></svg></span>Favoritos</a>
+    <a href="../#procura" id="bb-procura"><span class="bb-ico" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11a8.5 8.5 0 0 1-9 8.5 10 10 0 0 1-3.5-.6L3 21l1.8-5A8 8 0 0 1 3 11a9 9 0 0 1 18 0Z"/></svg></span>Procura</a>
   </nav>
 
   <script src="../assets/js/vdv.min.js?v=20261107-3"></script>

@@ -41,8 +41,9 @@ assert(darkBlocks.some(function (b) { return /--w9-/.test(b); }),
 /* ── W9-2 · Herói azul-escuro com busca protagonista e chips ─────────────── */
 assert(/<section class="hero w9-hero">/.test(home),
   "W9-2a. herói com a classe do desenho (fundo azul-escuro full-bleed via CSS)");
-assert(home.includes("O que você está procurando?") &&
-  home.includes("Encontre produtos, fornecedores e oportunidades da sua região."),
+// V14.6/V14.7 (homologação de laboratório, passo 203.3): copy encurtada do herói.
+assert(home.includes("O que você procura?") &&
+  home.includes("Produtos e fornecedores locais."),
   "W9-2b. copy da W8 preservada (h1 + subtítulo)");
 assert(/<form[^>]+id="search-form"[^>]+action="explorar\/"[^>]+method="get"/.test(home) &&
   /<button[^>]+class="[^"]*search-btn[^"]*"[^>]*>/.test(home),
@@ -67,12 +68,16 @@ assert(/categoria\/" \+ encodeURI/.test(js) || /"categoria\/" \+/.test(js),
   "W9-3c. chip de categoria leva à página real da categoria (explorar filtrado, sem inventar)");
 
 /* ── W9-4 · Produtos e vitrines (dados reais, nada removido) ─────────────── */
-assert(home.includes("Acabou de chegar") &&
-  /id="section-bandas"[\s\S]{0,600}>\s*Acabou de chegar|Acabou de chegar[\s\S]{0,400}id="bandas"/.test(home),
-  "W9-4a. produtos da home com cabeçalho Acabou de chegar");
-const chegouIdx = home.indexOf("Acabou de chegar");
-assert(/href="explorar\/"[^>]*>Ver tudo|Ver tudo/.test(home.slice(chegouIdx, chegouIdx + 500)),
-  "W9-4b. Ver tudo → /explorar/ ao lado de Acabou de chegar");
+// V14.6/V14.7 (passo 191): cabeçalho visível "Acabou de chegar" sai; o
+// bloco de bandas é anunciado por heading acessível sr-only "Explore por
+// categoria" e o acesso ao catálogo completo permanece em /explorar/.
+assert(/aria-labelledby="vdv-bandas-title"/.test(home) &&
+  home.includes('id="vdv-bandas-title"') &&
+  /Explore por categoria/.test(home) &&
+  /id="bandas"/.test(home),
+  "W9-4a. bloco de bandas com heading acessível e slots preservados");
+assert(/href="explorar\/"[^>]*>Ver tudo|Ver tudo/.test(home),
+  "W9-4b. Ver tudo → /explorar/ preservado no bloco de bandas");
 for (const id of ["section-bandas", "section-destaque", "section-vitrines", "procuras",
   "chips-vitrines", "grid-procuras", "vitrine-destaque", "results"]) {
   assert(home.includes(`id="${id}"`), `W9-4c. slot/id ${id} preservado`);

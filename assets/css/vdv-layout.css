@@ -1,0 +1,1891 @@
+/* VDV LAB - Identidade experimental V1 */
+@media (prefers-color-scheme: light) {
+  :root {
+    --vdv-primary: #164B45;
+    --vdv-primary-dark: #103A34;
+    --vdv-primary-ink: #164B45;
+    --vdv-accent: #0F766E;
+    --vdv-cta: #E9A528;
+    --vdv-cta-ink: #192825;
+    --vdv-bg: #F3F6F4;
+    --vdv-surface: #FFFFFF;
+    --vdv-text: #192825;
+    --vdv-text-muted: #52635E;
+    --vdv-border: #DCE5E0;
+    --vdv-primary-soft: #DCE9E3;
+    --vdv-accent-soft: #D9EDE7;
+    --vdv-surface-2: #EDF2EF;
+    --vdv-border-strong: #B8CCC3;
+  }
+}
+/* VDV LAB - Compatibilidade cromatica W9 */
+@media (prefers-color-scheme: light) {
+  :root,
+  .hero.w9-hero,
+  #section-final .finale-sell {
+    --w9-hero: var(--vdv-primary);
+    --w9-cyan: var(--vdv-cta);
+  }
+
+  .hero.w9-hero .hero-sub,
+  .hero.w9-hero .quick-terms,
+  .hero.w9-hero .qt-label {
+    color: #E3EFEA;
+  }
+
+  .hero.w9-hero .qt-term {
+    color: #D9EDE7;
+  }
+
+  .hero.w9-hero .searchbar input::placeholder {
+    color: #52635E;
+  }
+
+  #section-final .finale-sell {
+    color: #E3EFEA;
+  }
+
+  #section-final .finale-sell a:not(.btn) {
+    color: #FFFFFF;
+  }
+}
+
+/* VDV LAB - Grade comercial adaptativa V1 */
+@media (min-width: 1024px) {
+  :root {
+    --container: 90rem;
+  }
+
+  :is(#section-bandas, #home-novidades) .grid,
+  #results-grid {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 20rem));
+    gap: 1.25rem;
+    justify-content: center;
+  }
+
+  :is(#section-bandas, #home-novidades) .card,
+  :is(#results-grid, #x-grid) .card {
+    min-width: 0;
+  }
+}
+
+/* VDV LAB - Busca compacta V1 */
+@media (min-width: 1024px) {
+  .hero.w9-hero {
+    padding-block: 1rem;
+  }
+
+  .hero.w9-hero h1 {
+    font-size: 2rem;
+    margin-bottom: .4rem;
+  }
+
+  .hero.w9-hero .hero-sub {
+    font-size: 1rem;
+    margin-bottom: .6rem;
+  }
+
+  .hero.w9-hero .searchbar input {
+    padding-block: .75rem;
+  }
+
+  .hero.w9-hero .searchbar {
+    margin-top: .25rem;
+  }
+}
+
+/* VDV LAB - Ritmo comercial V1 */
+@media (min-width: 1024px) {
+  :is(#section-bandas, #home-novidades) .grid {
+    justify-content: start;
+  }
+
+  #section-bandas .banda {
+    margin-block: .85rem 0;
+    padding-block: .85rem 0;
+  }
+
+  #section-bandas .banda h2 {
+    margin-bottom: .4rem;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  #section-bandas .banda a:not(.card):not(.btn),
+#section-bandas > .rail-more a {
+    color: var(--vdv-accent);
+  }
+}
+
+/* VDV LAB - Fornecedor compacto V1 */
+@media (min-width: 1024px) {
+  .vitrine-destaque {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    max-width: 48rem;
+    align-items: center;
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
+
+  .vd-name {
+    font-size: 1.65rem;
+    text-decoration: none;
+  }
+
+  .vd-meta {
+    font-size: .95rem;
+    margin-bottom: 1rem;
+  }
+
+  .vd-thumb img {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .vd-cta {
+    display: inline-block;
+    background: var(--vdv-primary);
+    color: #FFFFFF;
+    padding: .7rem 1.2rem;
+    border-radius: var(--r-1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+/* VDV LAB - Diretorio comercial V1 */
+#section-vitrines .mini-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem));
+  justify-content: start;
+  gap: 1rem;
+}
+
+#section-vitrines .card-vitrine {
+  padding: 1rem;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+#section-vitrines .card-vitrine-visual {
+  width: 5rem;
+  height: 5rem;
+}
+
+@media (prefers-color-scheme: light) {
+  #section-vitrines {
+    background: var(--vdv-surface-2);
+  }
+}
+
+@media (max-width: 560px) {
+  #section-vitrines .card-vitrine-visual {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+/* VDV LAB - Homepage comercial V2 */
+body[data-page="home"] .hero.w9-hero {
+  margin-inline: 0;
+  width: auto;
+  max-width: 100%;
+  padding-inline: 1.25rem;
+  box-sizing: border-box;
+  border-radius: var(--r-3);
+}
+
+@media (min-width: 1280px) {
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > section {
+    margin-top: 0;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > #section-bandas {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > #section-destaque,
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > #section-vitrines {
+    grid-column: 2;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > :is(#section-bandas, #home-novidades) .grid {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 20rem));
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > :is(#section-bandas, #home-novidades) .card {
+    max-width: 20rem;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) .vitrine-destaque {
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+    padding: 1rem;
+    gap: .85rem;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) .vd-name {
+    font-size: 1.25rem;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) .vd-meta {
+    font-size: .85rem;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) .vd-thumb img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) #section-vitrines .mini-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* VDV LAB - Cabecalho comercial V1 */
+@media (min-width: 1024px) {
+  body[data-page="home"] {
+    --header-h: 4.25rem;
+  }
+
+  body[data-page="home"] .topbar {
+    min-height: var(--header-h);
+    box-sizing: border-box;
+    gap: 1.25rem;
+  }
+
+  .topbar .logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: .9rem;
+  }
+
+  .topbar .brand-text strong {
+    font-size: 1.15rem;
+    font-weight: 750;
+  }
+
+  .topbar .brand-text small {
+    font-size: .8rem;
+  }
+
+  .topbar .topnav {
+    gap: 1.5rem;
+  }
+
+  .topbar .topnav a {
+    font-size: .95rem;
+    font-weight: 600;
+  }
+
+  .topbar > a.btn-ghost {
+    background: var(--vdv-cta);
+    border-color: var(--vdv-cta);
+    color: var(--vdv-cta-ink);
+    padding: .65rem 1.2rem;
+    font-weight: 700;
+  }
+}
+
+/* VDV LAB - Busca comercial integrada V2 */
+@media (min-width: 1280px) and (prefers-color-scheme: light) {
+
+  body[data-page="home"] .hero.w9-hero {
+    background: var(--vdv-surface);
+    border: 1px solid var(--vdv-border);
+    padding: 1.5rem;
+    text-align: left;
+  }
+
+  .hero.w9-hero .hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-areas:
+      "titulo busca"
+      "subtitulo busca"
+      "termos termos";
+    align-items: center;
+    gap: .4rem 1.5rem;
+  }
+
+  .hero.w9-hero h1 {
+    grid-area: titulo;
+    color: var(--vdv-primary-ink);
+    font-size: 1.8rem;
+  }
+
+  .hero.w9-hero .hero-sub {
+    grid-area: subtitulo;
+    color: var(--vdv-text-muted);
+    margin: 0;
+  }
+
+  .hero.w9-hero .search-form {
+    grid-area: busca;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .hero.w9-hero .searchbar {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero.w9-hero .searchbar input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--vdv-border-strong);
+  }
+
+  .hero.w9-hero .search-btn {
+    min-height: 44px;
+    background: var(--vdv-primary);
+    border-color: var(--vdv-primary);
+    color: #FFFFFF;
+  }
+
+  .hero.w9-hero .quick-terms {
+    grid-area: termos;
+    margin-block: .5rem;
+  }
+
+  .hero.w9-hero .qt-label,
+  .hero.w9-hero .qt-term {
+    color: var(--vdv-primary-ink);
+  }
+
+  .hero.w9-hero .chips-hero {
+    justify-content: flex-start;
+  }
+
+  .hero.w9-hero .chips-hero .chip {
+    background: var(--vdv-primary-soft);
+    color: var(--vdv-primary-ink);
+  }
+
+  .hero.w9-hero .chips-hero .chip.is-active {
+    background: var(--vdv-primary);
+    color: #FFFFFF;
+  }
+}
+
+/* VDV LAB - Cards comerciais V2 */
+@media (min-width: 1024px) {
+
+  :is(#section-bandas, #home-novidades) .card,
+  :is(#results-grid, #x-grid) .card {
+    background: var(--vdv-surface);
+    border-radius: var(--r-2);
+    box-shadow: inset 0 0 0 1px var(--vdv-border);
+  }
+
+  :is(#section-bandas, #home-novidades) .card-body,
+  :is(#results-grid, #x-grid) .card-body {
+    padding: .9rem;
+    gap: .5rem;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-price,
+  :is(#results-grid, #x-grid) .card-price {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-price small,
+  :is(#results-grid, #x-grid) .card-price small {
+    display: block;
+    font-size: .82rem;
+    font-weight: 600;
+    margin-top: .2rem;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-title,
+  :is(#results-grid, #x-grid) .card-title {
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-seller,
+  :is(#results-grid, #x-grid) .card-seller {
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-city,
+  :is(#results-grid, #x-grid) .card-city {
+    font-size: .85rem;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-flags,
+  :is(#results-grid, #x-grid) .card-flags {
+    border-top: 1px solid var(--vdv-border);
+    padding-top: .6rem;
+    margin-top: auto;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-wrap,
+  :is(#results-grid, #x-grid) .card-wrap {
+    min-width: 0;
+  }
+}
+
+/* VDV LAB - Cards comerciais mobile V1 */
+@media (min-width: 320px) and (max-width: 719px) {
+
+  :is(#section-bandas, #home-novidades) .grid,
+  #results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-wrap,
+  :is(#results-grid, #x-grid) .card-wrap {
+    min-width: 0;
+  }
+
+  :is(#section-bandas, #home-novidades) .card,
+  :is(#results-grid, #x-grid) .card {
+    background: var(--vdv-surface);
+    box-shadow: inset 0 0 0 1px var(--vdv-border);
+  }
+
+  :is(#section-bandas, #home-novidades) .card-body,
+  :is(#results-grid, #x-grid) .card-body {
+    padding: .65rem;
+    gap: .35rem;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-price,
+  :is(#results-grid, #x-grid) .card-price {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-price small,
+  :is(#results-grid, #x-grid) .card-price small {
+    display: block;
+    font-size: .8rem;
+    margin-top: .2rem;
+  }
+
+  :is(#section-bandas, #home-novidades) .card-title,
+  :is(#results-grid, #x-grid) .card-title {
+    font-size: .9rem;
+  }
+}
+
+/* VDV LAB - Homepage comercial V3 */
+@media (min-width: 1280px) {
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > #section-bandas {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > :is(#section-bandas, #home-novidades) .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > :is(#section-bandas, #home-novidades) .card-wrap,
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > :is(#section-bandas, #home-novidades) .card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > #section-destaque {
+    grid-column: 1;
+  }
+
+  body[data-page="home"] main:has(> #section-bandas:not([hidden])):has(> #section-destaque:not([hidden])):has(> #section-vitrines:not([hidden])):not(:has(> #results:not([hidden]))) > #section-vitrines {
+    grid-column: 2;
+  }
+}
+
+
+/* VDV LAB - Explorar filtros laterais V1 */
+
+@media (min-width: 1024px) {
+
+  body[data-page="explorar"] main {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 1.5rem;
+    row-gap: .65rem;
+  }
+
+  body[data-page="explorar"] main > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  body[data-page="explorar"] main > .filter-bar {
+    grid-column: 1;
+    grid-row: 5 / 8;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .85rem;
+    padding: 1rem;
+    background: var(--vdv-surface);
+    border: 1px solid var(--vdv-border);
+    border-radius: var(--r-2);
+    margin: 0;
+  }
+
+  body[data-page="explorar"] .filter-bar select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  body[data-page="explorar"] #x-count {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+  }
+
+  body[data-page="explorar"] #x-chips {
+    grid-column: 2;
+    grid-row: 6;
+  }
+
+  body[data-page="explorar"] #x-grid {
+    grid-column: 2;
+    grid-row: 7;
+    grid-template-columns:
+      repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+  }
+
+  body[data-page="explorar"] #catalogo-estatico {
+    grid-column: 2;
+  }
+}
+
+/* VDV LAB - Precos Explorar V1 */
+@media (min-width: 1024px) {
+  body[data-page="explorar"] #x-grid .card-price {
+    font-size: 1.32rem;
+    line-height: 1.25;
+  }
+}
+
+
+/* VDV LAB - Filtros laterais V2 */
+
+.x-filter-heading,
+.x-filter-label {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  body[data-page="explorar"] .x-filter-heading {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--vdv-primary-ink);
+    margin: 0 0 .4rem;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid var(--vdv-border);
+  }
+
+  body[data-page="explorar"] .x-filter-label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--vdv-text);
+    margin-bottom: -.5rem;
+  }
+}
+
+
+/* VDV LAB - Ordenacao Explorar V1 */
+
+body[data-page="explorar"] .x-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+body[data-page="explorar"] .x-results-toolbar #x-count {
+  margin: 0;
+}
+
+body[data-page="explorar"] .x-sort {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+body[data-page="explorar"] .x-sort label {
+  display: block;
+  margin: 0;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+body[data-page="explorar"] .x-sort select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5rem .8rem;
+  border: 1px solid var(--vdv-border);
+  border-radius: var(--r-full);
+  background: var(--vdv-surface);
+  color: var(--vdv-text);
+  font: inherit;
+}
+
+@media (min-width: 1024px) {
+  body[data-page="explorar"] main > .x-results-toolbar {
+    grid-column: 2;
+    grid-row: 5;
+  }
+}
+
+
+/* VDV LAB - Grade Explorar Mobile V1 */
+
+@media (min-width: 320px) and (max-width: 719px) {
+
+  body[data-page="explorar"] #catalogo-estatico .grid,
+  body[data-page="explorar"] #x-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  body[data-page="explorar"] #catalogo-estatico .card,
+  body[data-page="explorar"] #x-grid .card-wrap,
+  body[data-page="explorar"] #x-grid .card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  body[data-page="explorar"] #catalogo-estatico .card-body,
+  body[data-page="explorar"] #x-grid .card-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* VDV LAB - Filtros Mobile Expansiveis V1 */
+
+.x-filter-toggle {
+  display: none;
+}
+
+body[data-page="explorar"] #x-filter-panel[hidden],
+body[data-page="explorar"] #x-filter-toggle[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 719px) {
+
+  body[data-page="explorar"] .x-filter-toggle:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: .65rem 1rem;
+    margin: .5rem 0;
+    border: 1px solid var(--vdv-border);
+    border-radius: var(--r-2);
+    background: var(--vdv-surface);
+    color: var(--vdv-primary-ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .x-filter-toggle::after {
+    content: "+";
+    font-size: 1.2rem;
+  }
+
+  .x-filter-toggle[aria-expanded="true"]::after {
+    content: "-";
+  }
+
+  body[data-page="explorar"] #x-filter-panel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .6rem;
+    padding: .85rem;
+    margin-bottom: .75rem;
+    border: 1px solid var(--vdv-border);
+    border-radius: var(--r-2);
+    background: var(--vdv-surface);
+  }
+
+  body[data-page="explorar"] #x-filter-panel .x-filter-label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  body[data-page="explorar"] #x-filter-panel select {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+
+/* VDV LAB - Limpar Busca Home V1 */
+
+body[data-page="home"] .hero.w9-hero .searchbar input {
+  color: #192825;
+  background-color: #FFFFFF;
+  caret-color: #164E46;
+}
+
+body[data-page="home"] .hero.w9-hero .searchbar input::placeholder {
+  color: #52635E;
+  opacity: 1;
+}
+
+body[data-page="home"] #clear-search[hidden] {
+  display: none !important;
+}
+
+body[data-page="home"] #clear-search:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: .5rem 0 1rem;
+  padding: .5rem 1rem;
+  background: #FFFFFF;
+  color: #164E46;
+  border: 1px solid var(--vdv-border);
+  border-radius: var(--r-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* VDV LAB - Produto Desktop V1 */
+
+body[data-page="produto"] .vdv-lab-product-media,
+body[data-page="produto"] .vdv-lab-product-info {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+
+  body[data-page="produto"] main:has(> .vdv-lab-product-layout) {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  body[data-page="produto"] .vdv-lab-product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+    margin: 1rem 0 2rem;
+  }
+
+  .vdv-lab-product-media .prod-photo,
+  .vdv-lab-product-media .prod-gallery {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .vdv-lab-product-info {
+    padding: 1.5rem;
+    border: 1px solid var(--vdv-border);
+    border-radius: var(--r-2);
+    background: var(--vdv-surface);
+  }
+
+  .vdv-lab-product-info .prod-title {
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-top: 0;
+  }
+
+  .vdv-lab-product-info .prod-price {
+    font-size: 2rem;
+    margin: .6rem 0;
+  }
+
+  .vdv-lab-product-info .contact-channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: .65rem;
+  }
+
+  .vdv-lab-product-info .contact-channels > * {
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+
+/* VDV LAB - Pedido Minimo V1 */
+
+body[data-page="produto"] .vdv-lab-min-order {
+  margin: .15rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--vdv-text-muted);
+}
+
+body[data-page="produto"] .vdv-lab-min-order li {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* VDV LAB - Dual Contact V1 */
+
+body[data-page="produto"]
+.vdv-lab-product-info .vdv-lab-dual-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  align-items: stretch;
+}
+
+body[data-page="produto"]
+.vdv-lab-dual-contact > .btn-channel {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .7rem .5rem;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+
+
+/* VDV LAB - Dual Contact V2 */
+
+body[data-page="produto"] .vdv-lab-contact-heading {
+  font-size: .95rem;
+  font-weight: 700;
+  margin: 1rem 0 .65rem;
+  color: #154d46;
+}
+
+body[data-page="produto"]
+.vdv-lab-dual-contact > .btn-channel {
+  min-height: 48px;
+  justify-content: center;
+  align-items: center;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+body[data-page="produto"]
+.vdv-lab-dual-contact > .btn-channel.tg {
+  background: #07638f;
+}
+
+body[data-page="produto"]
+.vdv-lab-dual-contact > .btn-channel.wa {
+  background: #08743b;
+}
+
+body[data-page="produto"]
+.vdv-lab-dual-contact > .btn-channel.tg:hover {
+  background: #055477;
+}
+
+body[data-page="produto"]
+.vdv-lab-dual-contact > .btn-channel.wa:hover {
+  background: #065c30;
+}
+
+body[data-page="produto"]
+.vdv-lab-dual-contact > .btn-channel:focus-visible {
+  outline: 3px solid #154d46;
+  outline-offset: 3px;
+}
+
+body[data-page="produto"] .vdv-lab-contact-captions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  margin: .4rem 0 .8rem;
+  text-align: center;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: #52635e;
+}
+
+
+/* VDV LAB - Sticky Dual V1 */
+
+@media (max-width: 767px) {
+
+  body[data-page="produto"] .vdv-lab-sticky-dual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem .6rem;
+    padding: .65rem .9rem
+      calc(.65rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .vdv-lab-sticky-dual .sticky-price {
+    font-size: 1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .vdv-lab-sticky-min {
+    font-size: .78rem;
+    text-align: right;
+    color: #52635e;
+  }
+
+  .vdv-lab-sticky-dual .sticky-cta {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: .6rem .4rem;
+    justify-content: center;
+    font-size: .9rem;
+    color: #fff;
+  }
+
+  .vdv-lab-sticky-dual .sticky-cta.tg {
+    background: #07638f;
+  }
+
+  .vdv-lab-sticky-dual .sticky-cta.wa {
+    background: #08743b;
+  }
+
+  .vdv-lab-sticky-dual .sticky-cta:focus-visible {
+    outline: 3px solid #154d46;
+    outline-offset: 3px;
+  }
+
+  body[data-page="produto"]:has(.vdv-lab-sticky-dual) main {
+    padding-bottom: calc(
+      9rem + env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  html:has(.vdv-lab-sticky-dual) {
+    scroll-padding-bottom: calc(
+      9rem + env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+@media (min-width: 768px) {
+  .vdv-lab-sticky-dual {
+    display: none;
+  }
+}
+
+
+/* VDV LAB - Home V3 */
+body[data-page="home"] #home-novidades[hidden] {
+    display: none !important;
+}
+
+
+/* VDV LAB - Home V4: grades comerciais */
+
+body[data-page="home"] #home-novidades-grid,
+body[data-page="home"] #bandas .grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr)) !important;
+    gap: .75rem;
+    width: 100%;
+    justify-content: start;
+    align-items: stretch;
+}
+
+body[data-page="home"] #home-novidades-grid .card-wrap,
+body[data-page="home"] #home-novidades-grid .card,
+body[data-page="home"] #bandas .card-wrap,
+body[data-page="home"] #bandas .card {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+}
+
+/* Telas muito estreitas */
+
+@media (max-width: 319px) {
+    body[data-page="home"] #home-novidades-grid,
+    body[data-page="home"] #bandas .grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+    }
+}
+
+/* Tablets */
+
+@media (min-width: 720px) {
+    body[data-page="home"] #bandas .grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr)) !important;
+        gap: 1rem;
+    }
+
+    body[data-page="home"] #home-novidades-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 1rem;
+    }
+
+    body[data-page="home"] #section-bandas .card-price small,
+    body[data-page="home"] #home-novidades .card-price small {
+        display: block;
+        font-size: .85rem;
+        margin-top: .2rem;
+    }
+}
+
+/* Desktop intermediario */
+
+@media (min-width: 1024px) {
+    body[data-page="home"] #home-novidades-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 18rem)) !important;
+        justify-content: center;
+    }
+}
+
+/* Desktop amplo */
+
+@media (min-width: 1280px) {
+    body[data-page="home"] #bandas .grid {
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr)) !important;
+    }
+
+    body[data-page="home"] #bandas .card-price {
+        font-size: 1.25rem;
+        line-height: 1.3;
+    }
+}
+
+
+/* VDV LAB - Home V6: busca compacta */
+
+@media (max-width: 1279px) {
+
+  body[data-page="home"] .hero.w9-hero {
+    padding: 1rem;
+    min-height: 0;
+    height: auto;
+    text-align: left;
+  }
+
+  body[data-page="home"] .hero.w9-hero .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .4rem;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  body[data-page="home"] .hero.w9-hero h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  body[data-page="home"] .hero.w9-hero .hero-sub {
+    font-size: .9rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  body[data-page="home"] #search-form {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    max-width: none;
+    margin: .35rem 0 0;
+  }
+
+  body[data-page="home"] .hero.w9-hero .searchbar {
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  body[data-page="home"] #search {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    height: auto;
+    padding-block: .65rem;
+    padding-inline-start: 2.4rem;
+    padding-inline-end: .75rem;
+    font-size: 1rem;
+  }
+
+  body[data-page="home"] .hero.w9-hero .search-btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .6rem .85rem;
+    margin: 0;
+  }
+
+  body[data-page="home"] #quick-terms {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  body[data-page="home"] #quick-terms .qt-term {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    min-width: 24px;
+    padding-inline: .15rem;
+  }
+
+  body[data-page="home"] #atalhos-categorias {
+    margin: .5rem 0 0;
+    padding: 0;
+  }
+
+  body[data-page="home"] #chips-atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: .4rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  body[data-page="home"] #chips-atalhos .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    padding: .4rem .75rem;
+    font-size: .8rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+@media (max-width: 359px) {
+
+  body[data-page="home"] .hero.w9-hero {
+    padding: .75rem;
+  }
+
+  body[data-page="home"] .hero.w9-hero .search-btn {
+    padding-inline: .65rem;
+  }
+
+}
+
+body[data-page="home"]
+.hero.w9-hero :focus-visible {
+    outline: 3px solid #E9AC30;
+    outline-offset: 3px;
+}
+
+body[data-page="home"]
+.hero.w9-hero [hidden] {
+    display: none !important;
+}
+
+
+/* VDV LAB - Home V7: vitrines responsivas */
+
+body[data-page="home"] #section-destaque,
+body[data-page="home"] #section-vitrines {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+body[data-page="home"] #vitrine-destaque {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 5rem) minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    align-items: center;
+    gap: .85rem;
+    padding: .85rem;
+}
+
+body[data-page="home"] #vitrine-destaque > * {
+    min-width: 0;
+}
+
+body[data-page="home"] #vitrine-destaque .vd-name,
+body[data-page="home"] #vitrine-destaque .vd-meta {
+    overflow-wrap: anywhere;
+}
+
+body[data-page="home"] #section-vitrines .mini-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    gap: .75rem;
+    align-items: stretch;
+}
+
+body[data-page="home"] #section-vitrines .card-vitrine {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 76px;
+    box-sizing: border-box;
+    padding: .75rem;
+    gap: .75rem;
+}
+
+body[data-page="home"]
+#section-vitrines .card-vitrine-visual {
+    width: 3.75rem;
+    height: 3.75rem;
+    flex-shrink: 0;
+}
+
+@media (min-width: 720px) {
+
+    body[data-page="home"] #vitrine-destaque {
+        grid-template-columns:
+            minmax(0, 9rem) minmax(0, 1fr);
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    body[data-page="home"]
+    #section-vitrines .mini-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+
+    body[data-page="home"] main:has(
+        > #section-bandas:not([hidden])
+    ):has(
+        > #section-destaque:not([hidden])
+    ):has(
+        > #section-vitrines:not([hidden])
+    ):not(:has(> #results:not([hidden]))) {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    body[data-page="home"] main:has(
+        > #section-bandas:not([hidden])
+    ):has(
+        > #section-destaque:not([hidden])
+    ):has(
+        > #section-vitrines:not([hidden])
+    ):not(:has(> #results:not([hidden])))
+    #section-vitrines .mini-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* VDV-DESIGN-SYSTEM-OFICIAL-01 */
+
+@media (prefers-color-scheme: light) {
+
+  body[data-page] {
+    background-color: var(--vdv-bg);
+    color: var(--vdv-text);
+  }
+
+  /* Cabecalho e navegacao */
+
+  body[data-page] .topbar,
+  body[data-page] .bottombar {
+    background: var(--vdv-surface);
+    color: var(--vdv-text);
+    border-color: var(--vdv-border);
+  }
+
+  body[data-page] .topbar .logo {
+    background: var(--vdv-primary);
+    color: #FFFFFF;
+  }
+
+  body[data-page] .topbar > a.btn-ghost,
+  body[data-page] .topbar a[href$="anunciar.html"],
+  body[data-page] .topbar a[href$="/anunciar/"] {
+    background: var(--vdv-cta);
+    border-color: var(--vdv-cta);
+    color: var(--vdv-cta-ink);
+  }
+
+  /* Busca Home: mesma identidade em todas as telas */
+
+  body[data-page="home"] .hero.w9-hero {
+    background: var(--vdv-surface);
+    color: var(--vdv-text);
+    border: 1px solid var(--vdv-border);
+  }
+
+  body[data-page="home"] .hero.w9-hero h1 {
+    color: var(--vdv-primary-ink);
+  }
+
+  body[data-page="home"] .hero.w9-hero .hero-sub,
+  body[data-page="home"] .hero.w9-hero .quick-terms,
+  body[data-page="home"] .hero.w9-hero .qt-label {
+    color: var(--vdv-text-muted);
+  }
+
+  body[data-page="home"] .hero.w9-hero .qt-term {
+    color: var(--vdv-primary-ink);
+  }
+
+  body[data-page="home"] .hero.w9-hero .search-btn {
+    background: var(--vdv-primary);
+    border-color: var(--vdv-primary);
+    color: #FFFFFF;
+  }
+
+  /* Campos de busca compartilhados */
+
+  body[data-page="home"] .hero.w9-hero .searchbar input,
+  body[data-page="explorar"] main input[type="search"],
+  body[data-page="explorar"] main input#x-search,
+  body[data-page="explorar"] main input#x-q {
+    background: var(--vdv-surface);
+    color: var(--vdv-text);
+    border-color: var(--vdv-border-strong);
+    caret-color: var(--vdv-primary);
+    box-shadow: none;
+  }
+
+  body[data-page="explorar"] main .searchbar {
+    box-shadow: none;
+  }
+
+  body[data-page="home"] .hero.w9-hero input::placeholder,
+  body[data-page="explorar"] main input::placeholder {
+    color: var(--vdv-text-muted);
+    opacity: 1;
+  }
+
+  /* Categorias: estado normal */
+
+  body[data-page="home"] #chips-atalhos .chip,
+  body[data-page="explorar"] main .chip[aria-pressed] {
+    background: var(--vdv-primary-soft);
+    color: var(--vdv-primary-ink);
+    border-color: var(--vdv-primary-soft);
+  }
+
+  /* Categorias: estado selecionado */
+
+  body[data-page="home"] #chips-atalhos .chip.is-active,
+  body[data-page="home"] #chips-atalhos .chip[aria-pressed="true"],
+  body[data-page="explorar"] main .chip[aria-pressed="true"],
+  body[data-page="explorar"] main .chip.is-active {
+    background: var(--vdv-primary);
+    border-color: var(--vdv-primary);
+    color: #FFFFFF;
+  }
+
+  /* Controles comerciais */
+
+  body[data-page="explorar"] .x-filter-toggle,
+  body[data-page="explorar"] .x-sort select {
+    background: var(--vdv-surface);
+    color: var(--vdv-primary-ink);
+    border-color: var(--vdv-border);
+  }
+}
+
+
+
+/* VDV-LAB-V12-MULTIFOTOS */
+
+.card img.card-adaptive-contain {
+  object-fit: contain;
+}
+
+
+
+/* VDV-LAB-V13-PRIMEIRA-DOBRA */
+
+@media (min-width: 320px) and (max-width: 719px) {
+
+  /* HOME */
+
+  body[data-page="home"] .hero.w9-hero {
+    padding: 12px;
+    margin-bottom: 0;
+  }
+
+  body[data-page="home"] .hero.w9-hero .hero-copy {
+    gap: 4px;
+  }
+
+  body[data-page="home"] .hero.w9-hero h1 {
+    margin: 0;
+  }
+
+  body[data-page="home"] .hero.w9-hero .hero-sub {
+    margin: 0;
+  }
+
+  body[data-page="home"] .hero.w9-hero .search-form {
+    margin-block: 4px;
+  }
+
+  body[data-page="home"] .hero.w9-hero .searchbar input {
+    padding-inline: 12px;
+    min-height: 44px;
+  }
+
+  body[data-page="home"] #quick-terms {
+    margin-block: 0;
+    line-height: 1.3;
+  }
+
+  body[data-page="home"] #quick-terms .qt-term {
+    min-height: 24px;
+    padding-inline: 2px;
+  }
+
+  body[data-page="home"] #atalhos-categorias {
+    margin-block: 4px 0;
+    padding: 0;
+  }
+
+  body[data-page="home"] #chips-atalhos {
+    margin: 0;
+    gap: 8px;
+  }
+
+  body[data-page="home"] #home-novidades {
+    margin-top: 12px;
+    padding-top: 0;
+  }
+
+  body[data-page="home"] #home-novidades h2 {
+    margin-block: 0 8px;
+  }
+
+  /* EXPLORAR */
+
+  body[data-page="explorar"] main > h1 {
+    margin-block: 8px;
+  }
+
+  body[data-page="explorar"] main > .hero-sub {
+    margin-block: 0 8px;
+  }
+
+  body[data-page="explorar"] main > form {
+    margin-block: 8px;
+  }
+
+  body[data-page="explorar"] main .searchbar {
+    margin: 0;
+  }
+
+  body[data-page="explorar"] #search {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  body[data-page="explorar"] #x-cats {
+    margin-block: 4px;
+  }
+
+  body[data-page="explorar"] .x-filter-toggle:not([hidden]) {
+    margin-block: 4px;
+    padding-block: 8px;
+    min-height: 44px;
+  }
+
+  body[data-page="explorar"] .x-results-toolbar {
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+    margin-block: 4px 8px;
+  }
+
+  body[data-page="explorar"] #x-count {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  body[data-page="explorar"] .x-sort {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  body[data-page="explorar"] .x-sort label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  body[data-page="explorar"] .x-sort select {
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 12px;
+  }
+
+  body[data-page="explorar"] #x-chips:empty {
+    display: none;
+  }
+}
+
+
+/* VDV-V14-MODELO-C-APROVADO */
+
+.vdv-v14-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+body[data-page="home"] :is(
+    #vdv-c-toggle,
+    #chips-atalhos,
+    #vdv-v14-fornecedores,
+    #quick-terms
+)[hidden] {
+    display: none !important;
+}
+
+body[data-page="home"] #status:empty {
+    display: none;
+}
+
+body[data-page="home"] main > #section-bandas {
+    margin-top: 16px;
+    padding-top: 0;
+}
+
+body[data-page="home"] #bandas {
+    margin: 0;
+    padding: 0;
+}
+
+body[data-page="home"] #bandas > .banda:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+body[data-page="home"] #bandas > .banda > h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+body[data-page="home"] #bandas > .banda > .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 8px;
+}
+
+body[data-page="home"] #bandas > .banda > .card-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+body[data-page="home"] #vdv-v14-fornecedores {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    margin-block: 24px;
+}
+
+body[data-page="home"] #vdv-v14-fornecedores:not(
+    :has(> section:not([hidden]))
+) {
+    display: none;
+}
+
+body[data-page="home"] #vdv-v14-fornecedores > section {
+    margin: 0;
+    min-width: 0;
+}
+
+body[data-page="home"] #vdv-v14-fornecedores > section > h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+body[data-page="home"] #vdv-v14-fornecedores .vd-cta {
+    background: var(--vdv-primary);
+    color: #FFFFFF;
+}
+
+body[data-page="home"] #vdv-c-toggle {
+    display: none;
+}
+
+@media (min-width: 720px) {
+
+    body[data-page="home"] #vdv-v14-fornecedores .mini-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+
+    body[data-page="home"] #vdv-v14-fornecedores:has(
+        > #section-destaque:not([hidden])
+    ):has(
+        > #section-vitrines:not([hidden])
+    ) {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 2fr);
+    }
+}
+
+@media (min-width: 320px) and (max-width: 719px) {
+
+    body[data-page="home"] .hero.w9-hero {
+        padding: 12px;
+        margin-bottom: 0;
+    }
+
+    body[data-page="home"] .hero.w9-hero #search {
+        min-width: 0;
+        padding-inline: 12px !important;
+        text-indent: 0;
+    }
+
+    body[data-page="home"] #quick-terms:not([hidden]) {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 4px;
+        overflow-x: auto;
+        max-width: 100%;
+        min-width: 0;
+        white-space: nowrap;
+        scrollbar-width: thin;
+        padding-block: 4px;
+        margin: 0;
+    }
+
+    body[data-page="home"] #quick-terms > * {
+        flex-shrink: 0;
+    }
+
+    body[data-page="home"] #atalhos-categorias {
+        min-width: 0;
+        margin-block: 4px 0;
+        padding: 0;
+    }
+
+    body[data-page="home"] #vdv-c-toggle:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--vdv-border);
+        border-radius: 12px;
+        background: var(--vdv-primary-soft);
+        color: var(--vdv-primary-ink);
+        font: inherit;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    body[data-page="home"] #vdv-c-toggle:focus-visible {
+        outline: 3px solid var(--vdv-cta);
+        outline-offset: 2px;
+    }
+
+    body[data-page="home"] #chips-atalhos:not([hidden]) {
+        margin-top: 8px;
+    }
+
+    body[data-page="home"] main > #section-bandas {
+        margin-top: 4px !important;
+        padding-top: 0 !important;
+    }
+
+    body[data-page="home"] #bandas > .banda:first-child {
+        margin: 0;
+        padding: 0;
+        border-top: 0;
+    }
+}
+
+
+/* VDV-V14-2-AUTOCOMPLETAR */
+/* Componente compartilhado: Home e Explorar */
+
+:is(#search-sg, #x-sg) .sg-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+}
+
+:is(#search-sg, #x-sg) .sg-titulo {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+:is(#search-sg, #x-sg) .sg-meta {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+:is(#search-sg, #x-sg) {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+}
+
+:is(#search-sg, #x-sg)[hidden] {
+    display: none !important;
+}
+
+:is(#search-sg, #x-sg) .sg-item.sg-ativo,
+:is(#search-sg, #x-sg) .sg-item[aria-selected="true"] {
+    background: var(--vdv-primary-soft);
+    color: var(--vdv-text);
+    box-shadow: inset 3px 0 0 var(--vdv-primary-ink);
+}
+
+
+
+/* VDV-V14-4-CARDS-TABLET */
+/* Continuidade visual entre mobile e desktop. */
+
+@media (720px <= width < 1024px) {
+
+    :where(
+        #bandas,
+        #results-grid,
+        #x-grid,
+        #catalogo-estatico
+    ) .card {
+        background-color: var(--vdv-surface);
+        box-shadow: inset 0 0 0 1px var(--vdv-border);
+        border-radius: 12px;
+    }
+
+    :where(
+        #bandas,
+        #results-grid,
+        #x-grid,
+        #catalogo-estatico
+    ) .card-body {
+        padding: 12px;
+        gap: 8px;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    :where(
+        #bandas,
+        #results-grid,
+        #x-grid,
+        #catalogo-estatico
+    ) .card-price small {
+        display: block;
+    }
+}

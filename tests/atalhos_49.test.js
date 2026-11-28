@@ -21,14 +21,20 @@ assert(
   "1a. termos rápidos posicionados entre busca e chips-atalho (VDV-20261021-02)"
 );
 assert(/id="section-destaque"/.test(html), "2. seção editorial na Home");
+// V14.6/V14.7 (composição aprovada, passo 191): destaque e vitrines vivem
+// no bloco #vdv-v14-fornecedores, ANTES do bloco de bandas.
 assert(
-  html.indexOf('id="section-destaque"') > html.indexOf('id="section-bandas"') &&
-    html.indexOf('id="section-destaque"') < html.indexOf('id="section-vitrines"'),
-  "2a. destaque após as bandas e antes dos chips de vitrines"
+  html.indexOf('id="vdv-v14-fornecedores"') > -1 &&
+    html.indexOf('id="section-destaque"') > html.indexOf('id="vdv-v14-fornecedores"') &&
+    html.indexOf('id="section-destaque"') < html.indexOf('id="section-vitrines"') &&
+    html.indexOf('id="section-vitrines"') < html.indexOf('id="section-bandas"'),
+  "2a. destaque no bloco de fornecedores, antes das bandas (ordem V14 homologada)"
 );
 
 // 2. app.js: termos derivados do catálogo (filtro >= 2, exclui "outro").
-assert(/Popular agora:/.test(js), "2b. label do bloco no app.js");
+// Passo 191 (decisão do proprietário): rótulo "Popular agora" → "Sugestões"
+// — sem afirmar popularidade sem evidência de interesse.
+assert(/Sugestões:/.test(js), "2b. label do bloco no app.js");
 assert(/n >= 2/.test(js) && /c\.slug !== "outro"/.test(js),
   "2c. termos só com volume real >= 2, sem sub genérica");
 assert(/pickDestaqueDiario/.test(js), "2d. rodízio diário presente");

@@ -1786,6 +1786,19 @@ body[data-page="fornecedor"] .action-grid .btn {
       calc(.65rem + env(safe-area-inset-bottom, 0px));
   }
 
+/* VDV-203.5 — superfície de contato ÚNICA no mobile: o bloco in-page
+ * .contact-channels repetia o MESMO canal (WhatsApp) já presente na barra
+ * fixa .prod-sticky — duplicação na mesma tela do celular. No mobile a
+ * barra fixa é a superfície de contato (canais autorizados + Telegram via
+ * bot, que conduz ao responsável pela oferta); o bloco in-page permanece
+ * no desktop, onde não existe barra fixa. Páginas SSR conservam a barra
+ * estática em HTML — o canal nunca fica indisponível sem JavaScript. */
+@media (max-width: 767px) {
+  .vdv-lab-product-info .contact-channels {
+    display: none;
+  }
+}
+
   .vdv-sticky-dual .sticky-price {
     font-size: 1rem;
     white-space: normal;
@@ -1856,5 +1869,339 @@ body[data-page="fornecedor"] .action-grid .btn {
   .vdv-sticky-dual
   .sticky-cta:only-of-type {
     grid-column: 1 / -1;
+  }
+}
+
+/* VDV V14.6 - Componentes universais */
+.bottombar .bb-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.bottombar .bb-ico svg {
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.card-like {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.card-like .vdv-fav-mark {
+  width: 1.25rem;
+  height: 1.25rem;
+  pointer-events: none;
+}
+
+.prod-like {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: max(44px, var(--touch-min, 44px));
+  box-sizing: border-box;
+}
+
+.prod-like .vdv-fav-mark {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+
+.vdv-fav-heart {
+  fill: none;
+}
+
+.card-like[aria-pressed="true"] .vdv-fav-heart,
+.prod-like[aria-pressed="true"] .vdv-fav-heart {
+  fill: currentColor;
+}
+
+.card-like:focus-visible,
+.prod-like:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-like,
+  .prod-like {
+    transition: none;
+  }
+
+  .card-like:active,
+  .prod-like:active {
+    transform: none;
+  }
+}
+
+
+/* VDV V14.7 - Paleta universal aprovada */
+:root:root {
+    --vdv-primary: #164B45;
+    --vdv-primary-dark: #103A34;
+    --vdv-primary-ink: #164B45;
+    --vdv-accent: #0F766E;
+    --vdv-cta: #E9A528;
+    --vdv-cta-ink: #192825;
+    --vdv-bg: #F3F6F4;
+    --vdv-surface: #FFFFFF;
+    --vdv-text: #192825;
+    --vdv-text-muted: #52635E;
+    --vdv-border: #DCE5E0;
+    --vdv-primary-soft: #DCE9E3;
+    --vdv-accent-soft: #D9EDE7;
+    --vdv-surface-2: #EDF2EF;
+    --vdv-border-strong: #B8CCC3;
+    --vdv-like: #BE3544;
+    --vdv-tg: #0877A8;
+
+    --w9-hero: #164B45;
+    --w9-cyan: #E9A528;
+    --w9-cyan-ink: #192825;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root:root {
+        --vdv-primary: #164B45;
+        --vdv-primary-dark: #103A34;
+        --vdv-primary-ink: #A1D5BC;
+        --vdv-accent: #A1D5BC;
+        --vdv-bg: #101C19;
+        --vdv-surface: #1A2A25;
+        --vdv-text: #EDF5F0;
+        --vdv-text-muted: #B4C8BE;
+        --vdv-border: #40594E;
+        --vdv-border-strong: #77978A;
+        --vdv-primary-soft: #27483D;
+        --vdv-accent-soft: #294D40;
+        --vdv-surface-2: #22362E;
+        --vdv-danger: #F87171;
+        --vdv-success: #86D9A3;
+        --vdv-like: #F07883;
+
+        --w9-hero: #164B45;
+        --w9-cyan: #A1D5BC;
+        --w9-cyan-ink: #101C19;
+        --w9-chip-bg: #27483D;
+        --w9-chip-text: #EDF5F0;
+        --w9-card-alt: #22362E;
+        --w9-tag-bg: #294D40;
+        --w9-tag-ink: #A1D5BC;
+    }
+
+    .hero.w9-hero {
+        background-color: var(--vdv-surface);
+        color: var(--vdv-text);
+        border-color: var(--vdv-border);
+    }
+
+    .hero.w9-hero h1 {
+        color: var(--vdv-text);
+    }
+
+    .hero.w9-hero .hero-sub {
+        color: var(--vdv-text-muted);
+    }
+
+    .hero.w9-hero #search {
+        background-color: var(--vdv-bg);
+        color: var(--vdv-text);
+        border-color: var(--vdv-border-strong);
+    }
+
+    .hero.w9-hero #search::placeholder {
+        color: var(--vdv-text-muted);
+        opacity: 1;
+    }
+
+    .hero.w9-hero .search-btn {
+        background-color: var(--vdv-primary-ink);
+        color: var(--vdv-bg);
+    }
+
+    .hero.w9-hero .chip {
+        background-color: var(--vdv-primary-soft);
+        color: var(--vdv-text);
+    }
+
+    .hero.w9-hero .chip.is-active {
+        background-color: var(--vdv-primary-ink);
+        color: var(--vdv-bg);
+    }
+
+    .finale-link {
+        color: var(--vdv-primary-ink);
+    }
+
+    .topbar .btn.btn-ghost {
+        background-color: var(--vdv-cta);
+        color: var(--vdv-cta-ink);
+    }
+}
+
+.prod-like[aria-pressed="true"],
+.card-like[aria-pressed="true"] {
+    color: var(--vdv-like);
+    border-color: var(--vdv-like);
+}
+
+
+/* VDV V14.7 - Identidade comercial compartilhada */
+
+.topbar > a.btn-ghost,
+.topbar > a.btn-sell {
+    background-color: var(--vdv-cta);
+    border-color: var(--vdv-cta);
+    color: var(--vdv-cta-ink);
+}
+
+body[data-page="home"] #bandas .banda
+a:not(.card):not(.card *):not(.btn) {
+    color: var(--vdv-accent);
+}
+
+body[data-page="explorar"] #x-cats .chip.is-active {
+    background-color: var(--vdv-primary);
+    border-color: var(--vdv-primary);
+    color: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    body[data-page="home"] .hero.w9-hero {
+        background-color: var(--vdv-surface);
+        color: var(--vdv-text);
+        border-color: var(--vdv-border);
+    }
+
+    body[data-page="home"] .hero.w9-hero h1 {
+        color: var(--vdv-text);
+    }
+
+    body[data-page="home"] .hero.w9-hero .hero-sub {
+        color: var(--vdv-text-muted);
+    }
+
+    body[data-page="home"] .hero.w9-hero #search {
+        background-color: var(--vdv-bg);
+        color: var(--vdv-text);
+        caret-color: var(--vdv-text);
+        border-color: var(--vdv-border-strong);
+    }
+
+    body[data-page="home"] .hero.w9-hero #search::placeholder {
+        color: var(--vdv-text-muted);
+        opacity: 1;
+    }
+
+    body[data-page="home"] .hero.w9-hero .search-btn {
+        background-color: var(--vdv-primary-ink);
+        border-color: var(--vdv-primary-ink);
+        color: var(--vdv-bg);
+    }
+
+    body[data-page="home"] .hero.w9-hero .qt-label,
+    body[data-page="home"] .hero.w9-hero .qt-term {
+        color: var(--vdv-primary-ink);
+    }
+
+    body[data-page="home"] #chips-atalhos .chip {
+        background-color: var(--vdv-primary-soft);
+        color: var(--vdv-text);
+    }
+
+    body[data-page="home"] #chips-atalhos .chip.is-active,
+    body[data-page="explorar"] #x-cats .chip.is-active {
+        background-color: var(--vdv-primary-ink);
+        border-color: var(--vdv-primary-ink);
+        color: var(--vdv-bg);
+    }
+
+    body[data-page="home"] #bandas .banda
+    a:not(.card):not(.card *):not(.btn) {
+        color: var(--vdv-primary-ink);
+    }
+
+    body[data-page="home"] .hero.w9-hero #search-sg,
+    body[data-page="explorar"] #x-sg {
+        background-color: var(--vdv-surface);
+        border-color: var(--vdv-border-strong);
+    }
+
+    body[data-page="home"] #search-sg .sg-titulo,
+    body[data-page="explorar"] #x-sg .sg-titulo {
+        color: var(--vdv-text);
+    }
+
+    body[data-page="home"] #search-sg .sg-meta,
+    body[data-page="explorar"] #x-sg .sg-meta {
+        color: var(--vdv-text-muted);
+    }
+}
+
+/* VDV-203.4.38.1: layout individual recuperado */
+/* VDV LAB - Produto Desktop V1 */
+
+body[data-page="produto"] .vdv-lab-product-media,
+body[data-page="produto"] .vdv-lab-product-info {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+
+  body[data-page="produto"] main:has(> .vdv-lab-product-layout) {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  body[data-page="produto"] .vdv-lab-product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+    margin: 1rem 0 2rem;
+  }
+
+  .vdv-lab-product-media .prod-photo,
+  .vdv-lab-product-media .prod-gallery {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .vdv-lab-product-info {
+    padding: 1.5rem;
+    border: 1px solid var(--vdv-border);
+    border-radius: var(--r-2);
+    background: var(--vdv-surface);
+  }
+
+  .vdv-lab-product-info .prod-title {
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-top: 0;
+  }
+
+  .vdv-lab-product-info .prod-price {
+    font-size: 2rem;
+    margin: .6rem 0;
+  }
+
+  .vdv-lab-product-info .contact-channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: .65rem;
+  }
+
+  .vdv-lab-product-info .contact-channels > * {
+    max-width: none;
+    min-width: 0;
   }
 }

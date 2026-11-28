@@ -30,8 +30,8 @@ function assert(cond, msg) {
 }
 
 /* ── W8-1 · Hero: título/subtítulo curtos ────────────────────────────────── */
-assert(home.includes("O que você está procurando?"), "W8-1a. h1 da primeira dobra é a pergunta de busca");
-assert(home.includes("Encontre produtos, fornecedores e oportunidades da sua região."), "W8-1b. subtítulo do herói");
+assert(home.includes("O que você procura?"), "W8-1a. h1 da primeira dobra é a pergunta de busca");
+assert(home.includes("Produtos e fornecedores locais."), "W8-1b. subtítulo do herói");
 /* ── W8-2 · Campo de busca grande com ícone e BOTÃO, envio → Explorar ────── */
 assert(/<form[^>]+id="search-form"[^>]+action="explorar\/"[^>]+method="get"[\s\S]*?id="search"/.test(home),
   "W8-2a. campo de busca é um form GET nativo para /explorar/ (mecanismo existente)");
@@ -52,9 +52,13 @@ assert(atalhosIdx > -1 && bandasIdx > -1 && atalhosIdx < bandasIdx,
 assert(home.includes('id="chips-atalhos"') && /chips-atalhos/.test(js),
   "W8-3b. componente de chips existente reaproveitado (sem duplicar)");
 /* ── W8-4 · Ordem: chips → faixas → Procura → selos/convite (final) ──────── */
+// V14.6/V14.7 (composição aprovada, passo 191): destaque e vitrines dos
+// fornecedores entram no bloco #vdv-v14-fornecedores ANTES das bandas;
+// bandas seguem (demais categorias/catalogo completo).
 const ordem = [
-  'id="atalhos-categorias"', 'id="section-bandas"', 'id="section-destaque"',
-  'id="section-vitrines"', 'id="procuras"', 'id="section-final"',
+  'id="atalhos-categorias"', 'id="vdv-v14-fornecedores"',
+  'id="section-destaque"', 'id="section-vitrines"',
+  'id="section-bandas"', 'id="procuras"', 'id="section-final"',
 ];
 let pos = -1;
 for (const id of ordem) {

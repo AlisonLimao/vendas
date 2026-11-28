@@ -12,9 +12,9 @@ const css = fs.readFileSync(path.join(root, "assets", "css", "vdv.css"), "utf8")
 
 // 1. Copy do hero — W8 (VDV-20261107, mandato do dono): a pergunta de busca
 //    é o convite da primeira dobra; o redesign 10/10 fica no histórico.
-assert(html.includes("O que você está procurando?"),
+assert(html.includes("O que você procura?"),
   "1. chamada do Alison (redesign)");
-assert(html.includes("Encontre produtos, fornecedores e oportunidades da sua região."),
+assert(html.includes("Produtos e fornecedores locais."),
   "1a. sub do redesign");
 
 // 2. §9: CTA "Explorar ofertas" REMOVIDO (busca + grid já exercem a função).

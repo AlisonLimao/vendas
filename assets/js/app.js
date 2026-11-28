@@ -155,6 +155,8 @@
     } catch (e) { return []; }
   })();
 
+  var FAVORITE_SVG = "<svg class=\"vdv-fav-mark\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m9 2 3 4 3-4\"/><path class=\"vdv-fav-heart\" d=\"M12 22C8 18 3 15 3 11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-5 7-9 11Z\"/></svg>";
+
   function ehFavorito(id) { return favoritos.indexOf(id) !== -1; }
 
   // Atualiza todos os corações do produto (card + página) após um toggle.
@@ -162,12 +164,15 @@
     var liked = ehFavorito(productoId);
     Array.prototype.forEach.call(
       document.querySelectorAll('.card-like[data-id="' + productoId + '"]'),
-      function (btn) { btn.classList.toggle("is-liked", liked); }
+      function (btn) {
+        btn.classList.toggle("is-liked", liked);
+        btn.setAttribute("aria-pressed", String(liked));
+      }
     );
     var likeBtn = document.getElementById("like-btn");
     if (likeBtn && likeBtn.getAttribute("data-id") === productoId) {
       likeBtn.classList.toggle("is-liked", liked);
-      likeBtn.textContent = liked ? "❤ Gostando deste produto" : "❤ Gostei deste produto";
+      likeBtn.setAttribute("aria-pressed", String(liked));
     }
   }
 
@@ -193,7 +198,8 @@
     btn.className = "card-like" + (ehFavorito(productoId) ? " is-liked" : "");
     btn.setAttribute("data-id", productoId);
     btn.setAttribute("aria-label", "Gostei deste produto");
-    btn.textContent = "v❤";
+    btn.setAttribute("aria-pressed", String(ehFavorito(productoId)));
+    btn.innerHTML = FAVORITE_SVG;
     btn.addEventListener("click", function (ev) {
       // O coração fica sobre o card (que é um link): o clique no coração
       // NÃO abre o produto.
@@ -576,7 +582,32 @@
         li.classList.toggle("sg-ativo", k === ativo);
         li.setAttribute("aria-selected", String(k === ativo));
       });
-      input.setAttribute("aria-activedescendant", listEl.children[ativo].id);
+
+      var opcaoAtiva = listEl.children[ativo];
+
+      input.setAttribute(
+        "aria-activedescendant",
+        opcaoAtiva.id
+      );
+
+      // Mantem a opcao ativa visivel.
+      // Rola somente a lista, nao a pagina.
+
+      var caixaLista = listEl.getBoundingClientRect();
+      var caixaOpcao = opcaoAtiva.getBoundingClientRect();
+
+      var topoLista = caixaLista.top + listEl.clientTop;
+      var baseLista = topoLista + listEl.clientHeight;
+
+      if (caixaOpcao.height > listEl.clientHeight ||
+          caixaOpcao.top < topoLista) {
+
+        listEl.scrollTop += caixaOpcao.top - topoLista;
+
+      } else if (caixaOpcao.bottom > baseLista) {
+
+        listEl.scrollTop += caixaOpcao.bottom - baseLista;
+      }
     }
     function render() {
       var termo = input.value.trim().toLowerCase();
@@ -639,8 +670,11 @@
         });
         listEl.appendChild(li);
       });
+
       ativo = -1;
+      input.removeAttribute("aria-activedescendant");
       listEl.hidden = false;
+      listEl.scrollTop = 0;
       input.setAttribute("aria-expanded", "true");
     }
     input.addEventListener("input", render);
@@ -648,9 +682,12 @@
     input.addEventListener("keydown", function (ev) {
       if (!itens.length) return;
       if (ev.key === "ArrowDown") { ev.preventDefault(); setAtivo(ativo + 1); }
-      else if (ev.key === "ArrowUp") { ev.preventDefault(); setAtivo(ativo - 1); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); setAtivo(ativo < 0 ? itens.length - 1 : ativo - 1); }
       else if (ev.key === "Enter") { if (ativo >= 0) { ev.preventDefault(); escolher(ativo); } }
-      else if (ev.key === "Escape") { fechar(); }
+      else if (ev.key === "Escape") {
+        if (!listEl.hidden) ev.preventDefault();
+        fechar();
+      }
     });
   }
 
@@ -661,6 +698,23 @@
     ph.setAttribute("aria-label", "Sem foto");
     ph.textContent = "Sem foto";
     return ph;
+  }
+
+  /* VDV-LAB-V12-MULTIFOTOS
+   * Enquadramento adaptativo dos cards comerciais.
+   * Mantem o quadro 4:5 e a regra especial de 3D.
+   */
+  function cardEnquadrar(img) {
+    function ajustar() {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      img.classList.toggle(
+        "card-adaptive-contain",
+        Math.abs(img.naturalWidth / img.naturalHeight - 0.8)
+          > VD_CONTAIN_TOL
+      );
+    }
+    img.addEventListener("load", ajustar);
+    if (img.complete && img.naturalWidth) ajustar();
   }
 
   function cardMedia(p, opts) {
@@ -683,6 +737,7 @@
       img.setAttribute("data-fallback-src", prefix + p.image);
     }
     if (isImpressao3d(p)) img.className = "card-img-contain";
+    else cardEnquadrar(img);
     img.addEventListener("error", function () {
       var fb = img.getAttribute("data-fallback-src");
       if (fb) {
@@ -891,6 +946,7 @@
       img.alt = ""; // decorativa: o alt do produto está no slide principal
       if (src) img.src = src;
       if (track.dataset.contain) img.className = "card-img-contain";
+      else cardEnquadrar(img);
       slide.appendChild(img);
     }
   }
@@ -958,7 +1014,8 @@
     if (!s) return;
     ev.stopPropagation();
     ev.preventDefault();
-    cardGalRolar(t.closest(".card-gal-track"), s.classList.contains("card-gal-prev") ? -1 : 1);
+    var track = s.parentElement.querySelector(".card-gal-track");
+    cardGalRolar(track, s.classList.contains("card-gal-prev") ? -1 : 1);
   }, true);
 
   // ------------------------------------------------------------------ home
@@ -999,6 +1056,14 @@
       var bandasEl = $("bandas");
       if (!chipsEl || !bandasEl) return;
       chipsEl.innerHTML = "";
+
+      var blocoFornecedores = $("vdv-v14-fornecedores");
+
+      if (blocoFornecedores &&
+          bandasEl.contains(blocoFornecedores)) {
+        sectionBandas.before(blocoFornecedores);
+      }
+
       bandasEl.innerHTML = "";
       // W9 — chip "Todas" ativo: leva ao /explorar/ (todo o catálogo, real).
       var todas = document.createElement("a");
@@ -1007,6 +1072,18 @@
       todas.textContent = "Todas";
       chipsEl.appendChild(todas);
       var lcpUsado = false; // W6 (VDV-20261107): 1º card da 1ª banda = LCP
+
+      var composicao = cat.home_composition;
+      var homePreviews = Object.create(null);
+
+      if (composicao && composicao.version === 1) {
+        (composicao.category_previews || []).forEach(
+          function (b) {
+            homePreviews[b.slug] = b.products || [];
+          }
+        );
+      }
+
       var list = cat.bands || [];
       list.forEach(function (b) {
         var atalho = document.createElement("a");
@@ -1022,26 +1099,35 @@
         var sec = document.createElement("div");
         sec.className = "banda";
         sec.id = "banda-" + b.slug;
-        var h2 = document.createElement("h2");
+        var h2 = document.createElement("h3");
         h2.textContent = b.name;
         sec.appendChild(h2);
         var meta = document.createElement("p");
         meta.className = "card-meta";
-        meta.textContent = b.total + (b.total === 1 ? " anúncio" : " anúncios") +
-          (b.slug === "sem_categoria" ? "" : " · ");
+        meta.textContent = b.total + (b.total === 1 ? " anúncio" : " anúncios");
         if (b.slug !== "sem_categoria") {
           // "ver tudo" reusa a página estática da categoria (decisão 6 —
           // página existe: banda >= 1 => grupo >= 1 => category_pages inclui).
           var verTudo = document.createElement("a");
           verTudo.href = "categoria/" + encodeURIComponent(b.slug) + "/";
-          verTudo.textContent = "ver tudo";
+          verTudo.textContent = "Ver tudo";
+          verTudo.setAttribute(
+            "aria-label", "Ver tudo em " + b.name
+          );
           meta.appendChild(verTudo);
         }
         sec.appendChild(meta);
         var grid = document.createElement("div");
         grid.className = "grid";
         // W6: só o 1º card da 1ª banda é o LCP da home (fetchpriority=high).
-        (b.products || []).forEach(function (pid) {
+        var homeIds =
+          Object.prototype.hasOwnProperty.call(
+            homePreviews, b.slug
+          )
+            ? homePreviews[b.slug]
+            : (b.products || []);
+
+        homeIds.forEach(function (pid) {
           var p = id2p[pid];
           if (p) grid.appendChild(cardEl(p, { novo: true, lcp: !lcpUsado }));
           lcpUsado = true;
@@ -1049,10 +1135,85 @@
         sec.appendChild(grid);
         bandasEl.appendChild(sec);
       });
+
       var tem = list.length > 0;
+
+      if (tem && blocoFornecedores &&
+          bandasEl.firstElementChild) {
+        bandasEl.firstElementChild.after(blocoFornecedores);
+      }
+
       sectionBandas.hidden = !tem;
       atalhos.hidden = !tem;
+
+      configurarCategorias(list.length);
     }
+
+    var categoriasMobile = window.matchMedia(
+      "(max-width: 719px)"
+    );
+
+    var categoriasAbertas = false;
+    var toggleCategorias = $("vdv-c-toggle");
+
+    function sincronizarCategorias() {
+      var chips = $("chips-atalhos");
+
+      if (!toggleCategorias || !chips) return;
+
+      var mobile = categoriasMobile.matches;
+      var aberto = !mobile || categoriasAbertas;
+      var foco = document.activeElement;
+
+      toggleCategorias.hidden = !mobile;
+
+      if (mobile && !aberto && chips.contains(foco)) {
+        toggleCategorias.focus();
+      }
+
+      chips.hidden = !aberto;
+
+      toggleCategorias.setAttribute(
+        "aria-expanded", String(aberto)
+      );
+
+      var icone = toggleCategorias.querySelector(
+        ".vdv-c-icon"
+      );
+
+      if (icone) {
+        icone.textContent = aberto ? "-" : "+";
+      }
+
+      if (!mobile && foco === toggleCategorias) {
+        var primeiro = chips.querySelector("a");
+        if (primeiro) primeiro.focus();
+      }
+    }
+
+    function configurarCategorias(total) {
+      var label = $("vdv-c-label");
+
+      if (label) {
+        label.textContent =
+          "Todas as categorias (" + total + ")";
+      }
+
+      sincronizarCategorias();
+    }
+
+    if (toggleCategorias) {
+
+      toggleCategorias.addEventListener("click", function () {
+        categoriasAbertas = !categoriasAbertas;
+        sincronizarCategorias();
+      });
+
+      categoriasMobile.addEventListener(
+        "change", sincronizarCategorias
+      );
+    }
+
     renderBandas(catalog);
 
     // VDV-20261102-01 (Onda 1 — frente A, aprovado 02/11): a mesma seção, a
@@ -1076,7 +1237,7 @@
           name: p.offer_owner_name || p.seller_name,
           city: p.city,
           state: p.state,
-          n: 0,
+          n: 1,
           cat: [],
           first: p,
         };
@@ -1360,7 +1521,7 @@
       if (listaTermos.length) {
         var lab = document.createElement("span");
         lab.className = "qt-label";
-        lab.textContent = "Popular agora:";
+        lab.textContent = "Sugestões:";
         qt.appendChild(lab);
         listaTermos.forEach(function (nome) {
           var b = document.createElement("button");
@@ -1398,6 +1559,14 @@
       // VDV-20261021-02 — durante a busca as faixas de entrada (atalhos e
       // bandas) cedem o palco para os resultados; sem catálogo, vazio.
       sectionBandas.hidden = searching || !bands.length;
+
+
+      var blocoFornecedores = $("vdv-v14-fornecedores");
+
+      if (blocoFornecedores) {
+        blocoFornecedores.hidden = searching;
+      }
+
       atalhos.hidden = searching || !bands.length;
       sectionEmpty.hidden = searching || products.length > 0;
     }
@@ -1715,7 +1884,11 @@
       // estático traz o mesmo elemento para o estado sem JS (pré-hidratação).
       '<a class="back-link" href="' + prefix + '." data-ga-origin="produto_voltar">' +
       "&larr; Voltar para a vitrine</a>" +
+      '<div class="vdv-lab-product-layout">' +
+      '<div class="vdv-lab-product-media">' +
       galeriaHtml +
+      "</div>" +
+      '<div class="vdv-lab-product-info">' +
       '<h1 class="prod-title">' + esc(product.title) + "</h1>" +
       '<p class="prod-price">' + fmtPrice(product) + "</p>" +
       // W4 (VDV-20261107) — tipo de oferta logo após o preço (ordem de
@@ -1743,8 +1916,8 @@
       // Fase 0 do "gostei": favoritar pela página do produto (o estado vive
       // no localStorage junto com os corações dos cards — sincronizados).
       '<button type="button" class="prod-like' + (ehFavorito(product.id) ? " is-liked" : "") +
-      '" id="like-btn" data-id="' + esc(product.id) + '" aria-label="Salvar este produto nos favoritos">❤ ' +
-      (ehFavorito(product.id) ? "Gostando deste produto" : "Gostei deste produto") + "</button>" +
+      '" id="like-btn" data-id="' + esc(product.id) + '" aria-label="Gostei deste produto" aria-pressed="' + String(ehFavorito(product.id)) + '">' +
+      FAVORITE_SVG + '<span>Gostei deste produto</span></button>' +
       // R6 (VDV-20260923-01, mestre item 19) — ordem de decisão: DISPONIBILIDADE
       // vem logo depois do preço; as CONDIÇÕES DA OFERTA (pedido mínimo etc.)
       // descem para depois da descrição.
@@ -1786,6 +1959,7 @@
         ? "<li>Categoria: " + esc(product.category.name) + "</li>"
         : "") +
       "</ul>" +
+      "</div></div>" +
       '<p class="prod-seller">A negociação acontece direto no bot, sem cadastro neste site.</p>' +
       // Fatia 29 (VDV-20260908-03) — comentários de visitantes: seção com os
       // comentários APROVADOS (vêm do export, só name/text/date) + CTA para
@@ -1830,10 +2004,23 @@
       var stickyLinks = [];
 
       if (assisted) {
-        if (cc && cc.link &&
-            (cc.tipo === "whatsapp" || cc.tipo === "telegram")) {
+        if (cc && cc.link && cc.tipo === "whatsapp") {
+          // Canal autorizado do responsável pela oferta (identidade única
+          // comercial) + Telegram pela plataforma: o deep link do bot conduz
+          // ao MESMO responsável (rota autorizada), sem inventar canal novo.
           stickyLinks.push({
-            channel: cc.tipo === "whatsapp" ? "wa" : "tg",
+            channel: "wa",
+            link: cc.link
+          });
+          stickyLinks.push({
+            channel: "tg",
+            link: deepLink("interesse", product)
+          });
+        } else if (cc && cc.link && cc.tipo === "telegram") {
+          // Chat direto do responsável; deep link seria o MESMO canal duas
+          // vezes — Telegram aparece uma única vez.
+          stickyLinks.push({
+            channel: "tg",
             link: cc.link
           });
         } else {
@@ -2961,7 +3148,7 @@
           s.textContent =
             "Não foi possível carregar o catálogo agora. Recarregue a página em alguns instantes.";
         }
-        ["section-novidades"].forEach(function (id) {
+        ["section-novidades", "home-novidades"].forEach(function (id) {
           var el = $(id);
           if (el) el.hidden = true;
         });

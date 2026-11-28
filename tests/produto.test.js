@@ -164,7 +164,11 @@ const casosSticky = [
     product: proprio,
     assisted: true,
     cc: { tipo: "whatsapp", link: donoWa },
-    esperado: [["wa", donoWa]]
+    // VDV-203.5 (mandato de modernizacao 2026-11-28): WhatsApp autorizado do
+    // responsavel + Telegram pela plataforma (deep link do bot conduz ao
+    // MESMO responsavel). Teste atualizado conforme novo contrato; a
+    // superacao do contrato "so-whatsapp" esta registrada no diario @vdv.md.
+    esperado: [["wa", donoWa], ["tg", bot]]
   },
   {
     nome: "assistido-telegram",

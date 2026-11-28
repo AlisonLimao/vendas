@@ -55,10 +55,11 @@ assert(
 );
 
 // 6. Minificado regenerado junto à fonte: contém o mapa e a leitura de
-// sale_unit (nomes podem ser comprimidos; os literais não).
+// sale_unit (nomes podem ser comprimidos; os literais não). O terser usa
+// escapes unicode (\xED) no lugar do acento literal — as duas formas valem.
 assert(
   /unidade:\s*"un"/.test(min) && /duzia:\s*"dz"/.test(min) &&
-    /sale_unit/.test(min) && /Mínimo/.test(min),
+    /sale_unit/.test(min) && /M(?:ínimo|\\xEDnimo)/.test(min),
   "6. vdv.min.js regenerado com a lógica da unidade"
 );
 
