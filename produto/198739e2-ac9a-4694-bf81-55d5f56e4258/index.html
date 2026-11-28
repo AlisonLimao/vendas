@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://vitrinedevenda.com.br/produto/198739e2-ac9a-4694-bf81-55d5f56e4258/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://vitrinedevenda.com.br/produto/198739e2-ac9a-4694-bf81-55d5f56e4258/">
-  <link rel="stylesheet" href="../../assets/css/vdv.min.css?v=20261128-1"><script type="application/ld+json">
+  <link rel="stylesheet" href="../../assets/css/vdv.min.css?v=20261128-2"><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -274,7 +274,7 @@ Me chame no WhatsApp e tire suas dúvidas</p>
       var img = track
         ? track.querySelector(".gallery-slide:nth-child(" + (atual + 1) + ") img")
         : document.querySelector("img.prod-photo");
-      return img ? img.currentSrc || img.src : null;
+      return img ? img.src : null;
     }
     function textoShare() {
       return share.getAttribute("data-share-text") || document.title;
@@ -299,8 +299,16 @@ Me chame no WhatsApp e tire suas dúvidas</p>
     function prepararFoto() {
       var src = fotoSrc();
       if (!src) { arquivoPronto = null; srcDe = null; return; }
-      if (srcDe === src) return; // já em cache (anti-reconversão)
-      var pedido = ++seqPreparo;
+      if (!src) {
+          ++seqPreparo;
+          arquivoPronto = null;
+          srcDe = null;
+          return;
+        }
+        if (srcDe === src) return; // já em cache (anti-reconversão)
+      arquivoPronto = null;
+        srcDe = null;
+        var pedido = ++seqPreparo;
       fetch(src)
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
@@ -309,7 +317,9 @@ Me chame no WhatsApp e tire suas dúvidas</p>
         .then(function (blob) {
           if (pedido !== seqPreparo) return; // corrida: seleção já mudou
           if (!blob || !blob.size) throw new Error("vazio");
-          arquivoPronto = new File([blob], nomeArquivo(),
+          arquivoPronto = new File([blob], nomeArquivo().slice(0, -4) +
+            (blob.type === "image/webp" ? ".webp" :
+             blob.type === "image/png" ? ".png" : ".jpg"),
             { type: blob.type || "image/jpeg" });
           srcDe = src;
         })
@@ -363,7 +373,7 @@ Me chame no WhatsApp e tire suas dúvidas</p>
         text: textoShare(),
         url: urlShare()
       };
-      if (!(navigator.share && navigator.canShare)) {
+      if (!navigator.share) {
         nota("Este navegador não tem o menu de compartilhar — " +
           "baixei a foto embaixo (ou use Copiar link ao lado).");
         baixarFoto();
@@ -381,7 +391,9 @@ Me chame no WhatsApp e tire suas dúvidas</p>
           "\n\nVeja mais fotos e fale com o fornecedor:\n\n" +
           urlShare() // link de retorno DENTRO do text (4ª) — sem campo url
       };
-      if (!navigator.canShare(comFoto)) {
+      if (!navigator.canShare ||
+            !navigator.canShare({ files: [arquivoPronto] }) ||
+            !navigator.canShare(comFoto)) {
         // Cenário C: sem anexo, o menu nativo segue com texto+link; a foto
         // fica à mão (toque longo nela para salvar).
         nota("Este navegador não permite anexar fotos — o menu abre com " +
