@@ -2205,3 +2205,34 @@ body[data-page="produto"] .vdv-lab-product-info {
     min-width: 0;
   }
 }
+
+/* VDV-QA-F4 */
+.prod-qa {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--vdv-border);
+  background: var(--vdv-surface);
+  border-radius: 12px;
+}
+.prod-qa h2 { margin: 0 0 1rem; }
+.qa-pair {
+  border-bottom: 1px solid var(--vdv-border);
+  padding: .65rem 0;
+}
+.qa-answer { padding-left: .8rem; }
+.qa-answer strong { color: var(--vdv-accent); }
+.qa-form { display: grid; gap: .65rem; margin-top: 1rem; }
+.qa-form label { font-weight: 700; }
+.qa-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .8rem;
+  font: inherit;
+  color: inherit;
+  background: var(--vdv-surface);
+  border: 1px solid var(--vdv-border);
+  border-radius: 8px;
+  resize: vertical;
+}
+.qa-form button { justify-self: start; }
+.qa-help, .qa-empty, .qa-status { font-size: .875rem; }

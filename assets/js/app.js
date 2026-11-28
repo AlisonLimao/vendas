@@ -421,6 +421,40 @@
    * Bloco 3 (VDV-20260921-01): ``?o=<origem>`` na URL compartilhada —
    * wa.me explícito = "whatsapp"; share nativo do sistema (alvo à escolha
    * da pessoa) = "compartilhamento" (sem alegar canal que não se sabe). */
+
+  function qaSection(product) {
+    var pairs = Array.isArray(product.qa_questions)
+      ? product.qa_questions : [];
+
+    var history = pairs.filter(function (q) {
+      return q && q.question && q.answer;
+    }).map(function (q) {
+      return '<article class="qa-pair"><p><strong>' +
+        esc(q.question) + '</strong></p>' +
+        '<p class="qa-answer"><strong>Fornecedor:</strong> ' +
+        esc(q.answer) + '</p></article>';
+    }).join("");
+
+    if (!history) {
+      history = '<p class="qa-empty">Nenhuma pergunta respondida ainda.</p>';
+    }
+
+    var form = product.qa_available === true
+      ? '<form class="qa-form" data-ad-id="' + esc(product.id) + '">' +
+        '<label for="qa-question">Faça sua pergunta</label>' +
+        '<textarea id="qa-question" name="texto" required maxlength="500" rows="3" ' +
+        'placeholder="Escreva sua dúvida sobre este produto..."></textarea>' +
+        '<div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>' +
+        '<p class="qa-help">Não inclua dados pessoais. A pergunta e a resposta serão públicas após a resposta do fornecedor.</p>' +
+        '<button type="submit" class="btn btn-primary" disabled>Enviar pergunta</button>' +
+        '<p class="qa-status" role="status" aria-live="polite"></p></form>'
+      : '<p class="qa-help">O envio de perguntas está indisponível neste momento.</p>';
+
+    return '<section class="prod-qa" id="perguntas">' +
+      '<h2>Perguntas ao fornecedor</h2>' +
+      history + form + '</section>';
+  }
+
   function shareUrl(product, origem) {
     var url = new URL(prefix + "produto/" + product.id + "/", window.location.href);
     if (origem) url.searchParams.set("o", origem);
@@ -2003,7 +2037,7 @@
           }).join("") +
           "</ul></section>"
         : "") +
-      '<p class="prod-comment-cta"><a class="btn btn-ghost" href="#" id="comment-link">💬 Comentar sobre este produto</a></p>' +
+      qaSection(product) +
       // Fatia 32 (VDV-20260916-01) — "Mais em <grupo> →" espelhando a página
       // estática. SÓ quando o grupo ganhou página (gate no export). R6: no
       // bloco de navegação pós-decisão (mestre item 19 — MAIS DESTA VITRINE).
@@ -2448,20 +2482,8 @@
       });
     }
 
-    // Fatia 29 (VDV-20260908-03): CTA de comentário — deep link
-    // comentario_<uuid>; o comentário nasce pending no bot e só aparece
-    // aqui após aprovação no /admin (moderação antes de publicar).
-    var commentCta = main.querySelector("#comment-link");
-    if (commentCta) {
-      commentCta.href = deepLink("comentario", product);
-      commentCta.addEventListener("click", function () {
-        track("comentar_produto", {
-          produto_id: product.id,
-          event_category: "engajamento",
-          event_label: product.id,
-          transport_type: "beacon"
-        });
-      });
+    if (window.VDVQA) {
+      window.VDVQA.bind(main);
     }
   }
 
