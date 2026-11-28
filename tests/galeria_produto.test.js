@@ -56,14 +56,14 @@ assert(/arquivoPronto = new File\(\[blob\],/.test(exporter) &&
   /"vdv-" \+ pid \+ \(atual > 0 \? "-" \+ \(atual \+ 1\) : ""\)/.test(exporter),
   "1g. estática: nome do arquivo distingue a foto (vdv-<id>-N.jpg)");
 
-// ── 2. EXPORTADOR — contatos lado a lado (mestre necessidade 2) ───────────
+// ── 2. EXPORTADOR — contatos lado a lado (mestre necessidade 2; P1/CTR-021)
 assert(/tg_direct_html/.test(exporter) &&
-  /Falar com .* no Telegram/.test(exporter),
+  /Falar com [\s\S]{0,40}no Telegram/.test(exporter),
   "2. estática: botão t.me DIRETO quando telegram_contact existe");
-assert(/base_tg_html = \(\r?\n\s*cc_html if cc_html else/.test(exporter),
-  "2a. estática: precedência cc assistido > t.me direto > deep link (espelha a dinâmica)");
-assert(/channels_html = base_tg_html \+ wa_html/.test(exporter),
-  "2b. estática: WhatsApp entra junto no grid (lado a lado, sem botão morto)");
+assert(/tg_phone_link = _tg_phone_link_from\(/.test(exporter),
+  "2a. estática: Telegram direto pelo número comercial autorizado (tg://resolve — VDV-20261128-P1)");
+assert(/channels_html = tg_direct_html \+ tg_phone_html \+ wa_html \+ fallback_bot_html/.test(exporter),
+  "2b. estática: ordem P1 — tg direto > tg-número > WhatsApp > bot do VDV (fallback identificado)");
 
 // ── 3. EXPORTADOR — divulgação compacta na estática ────────────────────────
 assert(/class="share-compact"/.test(exporter) &&

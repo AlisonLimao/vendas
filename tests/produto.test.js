@@ -144,13 +144,15 @@ const casosSticky = [
   },
   {
     nome: "proprio-whatsapp",
+    // VDV-20261128-P1: wa.me autorizado = numero comercial autorizado ->
+    // Telegram DIRETO (tg://resolve) + WhatsApp; bot so sem canal direto.
     product: {
       id: "lab",
-      whatsapp: { link: wa }
+      whatsapp: { link: "https://wa.me/5531999999999" }
     },
     assisted: false,
     cc: null,
-    esperado: [["tg", bot], ["wa", wa]]
+    esperado: [["tg", "tg://resolve?phone=5531999999999"], ["wa", "https://wa.me/5531999999999"]]
   },
   {
     nome: "proprio-sem-contato",
@@ -163,12 +165,12 @@ const casosSticky = [
     nome: "assistido-whatsapp",
     product: proprio,
     assisted: true,
-    cc: { tipo: "whatsapp", link: donoWa },
-    // VDV-203.5 (mandato de modernizacao 2026-11-28): WhatsApp autorizado do
-    // responsavel + Telegram pela plataforma (deep link do bot conduz ao
-    // MESMO responsavel). Teste atualizado conforme novo contrato; a
-    // superacao do contrato "so-whatsapp" esta registrada no diario @vdv.md.
-    esperado: [["wa", donoWa], ["tg", bot]]
+    cc: { tipo: "whatsapp", link: "https://wa.me/5531988888888" },
+    // VDV-20261128-P1 (mandato CTR-021): prioridade Telegram DIRETO do
+    // responsavel pelo MESMO numero comercial autorizado; WhatsApp depois;
+    // bot so como fallback explicito quando nao ha canal direto. Origem:
+    // diario VDV-20261128-CN-01/P1 no backend.
+    esperado: [["tg", "tg://resolve?phone=5531988888888"], ["wa", "https://wa.me/5531988888888"]]
   },
   {
     nome: "assistido-telegram",
@@ -329,7 +331,11 @@ for (const caso of casosSticky) {
 
     assert.strictEqual(
       botao.rotulo,
-      canal === "whatsapp" ? "WhatsApp" : "Telegram"
+      // VDV-20261128-P1: o fallback do bot carrega rótulo explícito de
+      // plataforma (nunca contato direto); canais diretos usam o nome.
+      botao.href === bot
+        ? "Bot do VDV"
+        : canal === "whatsapp" ? "WhatsApp" : "Telegram"
     );
 
     assert.strictEqual(typeof botao.click, "function");
@@ -349,6 +355,125 @@ for (const caso of casosSticky) {
 
 console.log(
   "CENARIOS_STICKY_APROVADOS:", casosSticky.length
+);
+
+
+// VDV-20261128-P1: executar o renderer real dos contatos
+// principais e comprovar paridade comercial com a barra mobile.
+
+const inicioContatos = js.search(
+  /var assisted = isAssisted\(product\);\s*var cc =/
+);
+
+assert(inicioContatos >= 0, "Renderer de contatos encontrado");
+
+const fimContatos = js.indexOf(
+  "// VDV-20260916-04",
+  inicioContatos
+);
+
+assert(fimContatos > inicioContatos);
+
+const contatosScript = new vm.Script(
+  js.slice(inicioContatos, fimContatos),
+  { filename: "contatos-renderer-real.js" }
+);
+
+for (const caso of casosSticky) {
+  let fallbackCalls = 0;
+
+  const product = {
+    ...caso.product,
+    publication_mode: caso.assisted
+      ? "assisted_for_third_party"
+      : "own",
+    commercial_contact: caso.cc
+  };
+
+  if (product.telegram_contact) {
+    product.telegram_contact = {
+      ...product.telegram_contact,
+      nome: "Loja Telegram"
+    };
+  }
+
+  if (product.whatsapp) {
+    product.whatsapp = {
+      ...product.whatsapp,
+      nome: "Loja WhatsApp"
+    };
+  }
+
+  const contexto = {
+    product,
+    isAssisted: p =>
+      p.publication_mode === "assisted_for_third_party",
+    esc: String,
+    ICON_WHATSAPP: "",
+    ICON_TELEGRAM: "",
+    deepLink: function (acao, p) {
+      assert.strictEqual(acao, "interesse");
+      assert.strictEqual(p.id, product.id);
+      fallbackCalls++;
+      return bot;
+    }
+  };
+
+  contatosScript.runInNewContext(
+    contexto,
+    { timeout: 1000 }
+  );
+
+  const html = contexto.channelsHtml;
+
+  const links = Array.from(html.matchAll(
+    /<a class="btn-channel (tg|wa)"[^>]*href="([^"]+)"[^>]*>[\s\S]*?<span>([^<]+)<\/span><\/a>/g
+  ));
+
+  const obtido = links.map(l => [l[1], l[2]]);
+
+  assert.deepStrictEqual(
+    obtido,
+    caso.esperado,
+    caso.nome + ": paridade desktop/mobile"
+  );
+
+  assert.strictEqual(
+    (html.match(/<a\b/g) || []).length,
+    caso.esperado.length
+  );
+
+  assert.strictEqual(
+    fallbackCalls,
+    caso.esperado.filter(b => b[1] === bot).length
+  );
+
+  for (const link of links) {
+    if (link[2] === bot) {
+      assert.strictEqual(
+        link[3],
+        "Contato pelo bot do VDV (Telegram)"
+      );
+    }
+
+    if (!caso.assisted && link[2] === tg) {
+      assert.strictEqual(
+        link[3],
+        "Falar com Loja Telegram no Telegram"
+      );
+    }
+  }
+
+  if (caso.assisted) {
+    assert(!html.includes("Loja Telegram"));
+    assert(!html.includes("Loja WhatsApp"));
+  }
+
+  console.log("CONTATOS_COMPORTAMENTO_OK:", caso.nome);
+}
+
+console.log(
+  "CENARIOS_CONTATOS_APROVADOS:", casosSticky.length
 );
 
 // 5. Mobile-only: desktop esconde; mobile fixed com safe-area e padding no

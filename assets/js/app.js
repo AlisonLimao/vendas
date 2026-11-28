@@ -1826,39 +1826,68 @@
         ' src="' + esc(prefix + photos[0]) +
         '" alt="' + esc(product.title) + '">';
     }
-    // Fatia 26: modo assistido com contato comercial do dono → canal único do
-    // dono (href pronto no export, valor cru só dentro do href). Sem contato,
-    // cai no deep link do bot (nunca mostra canal do publicador como se fosse
-    // do dono).
+    // Fatia 26: modo assistido com contato comercial do dono → canais do
+    // dono (href pronto no export, valor cru só dentro do href). Nunca
+    // mostra canal do publicador como se fosse do dono.
+    // VDV-20261128-P1 (mandato CTR-021): prioridade — (1) Telegram DIRETO
+    // do fornecedor (username autorizado ou pelo número comercial
+    // autorizado, tg://resolve); (2) WhatsApp autorizado — MESMO
+    // responsável comercial; (3) bot do VDV como ÚNICO fallback,
+    // explicitamente identificado como plataforma (nunca contato direto).
     var assisted = isAssisted(product);
     var cc = (assisted && product.commercial_contact && product.commercial_contact.link)
       ? product.commercial_contact
       : null;
     var ownerLabel = (cc && cc.nome) || "o responsável pela oferta";
-    var channelsHtml;
+    var tgLink = null, tgDireto = false;
+    if (cc && cc.tipo === "telegram") {
+      tgLink = cc.link; tgDireto = true;
+    } else if (!assisted && product.telegram_contact && product.telegram_contact.link) {
+      tgLink = product.telegram_contact.link; tgDireto = true;
+    }
+    var waLink = null, waNome = "";
     if (cc && cc.tipo === "whatsapp") {
-      channelsHtml =
+      waLink = cc.link; waNome = ownerLabel;
+    } else if (!assisted && product.whatsapp && product.whatsapp.link) {
+      waLink = product.whatsapp.link; waNome = product.whatsapp.nome || "o anunciante";
+    }
+    // Telegram pelo número comercial autorizado (mesmo wa.me): os dígitos
+    // só existem dentro do href (minimização LGPD igual à do wa.me).
+    var waDigits = null, m = null;
+    if (waLink && (m = /^https?:\/\/wa\.me\/(\d{10,13})(?:[?\/#].*)?$/.exec(waLink))) {
+      waDigits = m[1];
+    }
+    var tgPhoneLink = (!tgLink && waDigits) ? "tg://resolve?phone=" + waDigits : null;
+    var canaisNome = (
+      tgLink && !assisted && product.telegram_contact
+        ? product.telegram_contact.nome
+        : ""
+    ) || waNome || ownerLabel;
+    var channelsHtml = "";
+    if (tgLink) {
+      channelsHtml +=
+        '<a class="btn-channel tg" href="' + esc(tgLink) +
+        '" data-ga-origin="produto_telegram_direto">' +
+        ICON_TELEGRAM + "<span>Falar com " + esc(canaisNome) + " no Telegram</span></a>";
+    } else if (tgPhoneLink) {
+      channelsHtml +=
+        '<a class="btn-channel tg" target="_blank" rel="noopener" href="' + esc(tgPhoneLink) +
+        '" data-ga-origin="produto_telegram_numero">' +
+        ICON_TELEGRAM + "<span>Falar com " + esc(canaisNome) + " no Telegram</span></a>";
+    }
+    if (waLink) {
+      channelsHtml +=
         '<a class="btn-channel wa" target="_blank" rel="noopener" href="' +
-        esc(cc.link) + '" data-wa-contact>' +
-        ICON_WHATSAPP + "<span>Falar com " + esc(ownerLabel) + " no WhatsApp</span></a>";
-    } else if (cc) {
-      channelsHtml =
-        '<a class="btn-channel tg" href="' +
-        esc(cc.link) + '" data-ga-origin="produto_telegram_direto">' +
-        ICON_TELEGRAM + "<span>Falar com " + esc(ownerLabel) + " no Telegram</span></a>";
-    } else {
-      channelsHtml =
-        '<a class="btn-channel tg" href="' +
-        esc(product.telegram_contact && product.telegram_contact.link
-          ? product.telegram_contact.link
-          : deepLink("interesse", product)) +
-        '" data-ga-origin="' + (product.telegram_contact ? "produto_telegram_direto" : "produto_tenho_interesse") + '">' +
-        ICON_TELEGRAM + "<span>Falar no Telegram</span></a>" +
-        (product.whatsapp && product.whatsapp.link
-          ? '<a class="btn-channel wa" target="_blank" rel="noopener" href="' +
-            esc(product.whatsapp.link) + '" data-wa-contact>' +
-            ICON_WHATSAPP + "<span>Falar no WhatsApp</span></a>"
-          : "");
+        esc(waLink) + '" data-wa-contact>' +
+        ICON_WHATSAPP + "<span>Falar com " + esc(waNome) + " no WhatsApp</span></a>";
+    }
+    // Fallback: bot do VDV, explicitamente identificado (nunca contato
+    // direto) — só quando NENHUM canal direto do responsável existe.
+    if (!tgLink && !tgPhoneLink && !waLink) {
+      channelsHtml +=
+        '<a class="btn-channel tg" href="' + esc(deepLink("interesse", product)) +
+        '" data-ga-origin="produto_bot_vdv">' +
+        ICON_TELEGRAM + "<span>Contato pelo bot do VDV (Telegram)</span></a>";
     }
     // VDV-20260916-04 — bloco do vendedor: quem vende em evidência, entre a
     // decisão (título/preço) e o contato. Iniciais em círculo (sem foto nova,
@@ -2003,47 +2032,47 @@
 
       var stickyLinks = [];
 
-      if (assisted) {
-        if (cc && cc.link && cc.tipo === "whatsapp") {
-          // Canal autorizado do responsável pela oferta (identidade única
-          // comercial) + Telegram pela plataforma: o deep link do bot conduz
-          // ao MESMO responsável (rota autorizada), sem inventar canal novo.
-          stickyLinks.push({
-            channel: "wa",
-            link: cc.link
-          });
-          stickyLinks.push({
-            channel: "tg",
-            link: deepLink("interesse", product)
-          });
-        } else if (cc && cc.link && cc.tipo === "telegram") {
-          // Chat direto do responsável; deep link seria o MESMO canal duas
-          // vezes — Telegram aparece uma única vez.
-          stickyLinks.push({
-            channel: "tg",
-            link: cc.link
-          });
-        } else {
-          stickyLinks.push({
-            channel: "tg",
-            link: deepLink("interesse", product)
-          });
+      // VDV-20261128-P1: mesma prioridade do bloco in-page (derivação
+      // local à superfície — igual ao exportador: bloco e barra computam
+      // a MESMA regra a partir dos mesmos inputs autorizados).
+      var stickyTG = null;
+      var stickyWA = null;
+      if (assisted && cc && cc.link) {
+        if (cc.tipo === "telegram") {
+          stickyTG = cc.link;
+        } else if (cc.tipo === "whatsapp") {
+          stickyWA = cc.link;
         }
-      } else {
+      } else if (!assisted) {
+        if (product.telegram_contact && product.telegram_contact.link) {
+          stickyTG = product.telegram_contact.link;
+        }
+        if (product.whatsapp && product.whatsapp.link) {
+          stickyWA = product.whatsapp.link;
+        }
+      }
+      var stickyTGPhone = null;
+      if (!stickyTG && stickyWA) {
+        var waMatch = /^https?:\/\/wa\.me\/(\d{10,13})(?:[?\/#].*)?$/.exec(stickyWA);
+        if (waMatch) stickyTGPhone = "tg://resolve?phone=" + waMatch[1];
+      }
+      var stickyLinks = [];
+      if (stickyTG) {
+        stickyLinks.push({ channel: "tg", link: stickyTG, label: "Telegram" });
+      }
+      if (stickyTGPhone) {
+        stickyLinks.push({ channel: "tg", link: stickyTGPhone, label: "Telegram" });
+      }
+      if (stickyWA) {
+        stickyLinks.push({ channel: "wa", link: stickyWA, label: "WhatsApp" });
+      }
+      if (!stickyLinks.length) {
+        // Fallback: bot do VDV, explicitamente identificado.
         stickyLinks.push({
           channel: "tg",
-          link: product.telegram_contact &&
-                product.telegram_contact.link
-            ? product.telegram_contact.link
-            : deepLink("interesse", product)
+          link: deepLink("interesse", product),
+          label: "Bot do VDV"
         });
-
-        if (product.whatsapp && product.whatsapp.link) {
-          stickyLinks.push({
-            channel: "wa",
-            link: product.whatsapp.link
-          });
-        }
       }
 
       var stickyMinimum = "";
@@ -2072,7 +2101,7 @@
             esc(item.link) + '">' +
             (wa ? ICON_WHATSAPP : ICON_TELEGRAM) +
             "<span>" +
-            (wa ? "WhatsApp" : "Telegram") +
+            esc(item.label || (wa ? "WhatsApp" : "Telegram")) +
             "</span></a>";
 
         }).join("");
