@@ -2206,8 +2206,9 @@
     // Troca da foto principal ao tocar a miniatura — VDV-20260903-03, agora
     // via track com scroll-snap (VDV-20261008-08): navegação por gestos,
     // contador, setas e teclado; miniaturas e foto principal sincronizadas.
-    var track = main.querySelector(".gallery-track");
-    if (track && photos.length > 1) {
+    var prepararFoto;
+    var galleryTrack = main.querySelector(".gallery-track");
+    if (galleryTrack && photos.length > 1) {
       var total = photos.length;
       var counter = main.querySelector(".gallery-count");
       var reduz = window.matchMedia &&
@@ -2230,31 +2231,31 @@
         // reduzido → posicionamento imediato. O swipe em si é rolagem
         // nativa do track (gesture do dedo) — não passa por aqui.
         if (rafNav) cancelAnimationFrame(rafNav);
-        if (reduz) { track.scrollLeft = destino; return; }
-        var ini = track.scrollLeft, t0 = performance.now(), dur = 250;
+        if (reduz) { galleryTrack.scrollLeft = destino; return; }
+        var ini = galleryTrack.scrollLeft, t0 = performance.now(), dur = 250;
         function passo(t) {
           var p = Math.min(1, (t - t0) / dur);
           p = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          track.scrollLeft = ini + (destino - ini) * p;
+          galleryTrack.scrollLeft = ini + (destino - ini) * p;
           if (p < 1) rafNav = requestAnimationFrame(passo);
         }
         rafNav = requestAnimationFrame(passo);
       }
       function ir(i) {
         i = Math.max(0, Math.min(total - 1, i));
-        animar(i * track.clientWidth);
+        animar(i * galleryTrack.clientWidth);
         pintar(i);
       }
       var esperaSync = null;
-      track.addEventListener("scroll", function () {
+      galleryTrack.addEventListener("scroll", function () {
         if (esperaSync) clearTimeout(esperaSync);
         esperaSync = setTimeout(function () {
-          var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+          var i = Math.round(galleryTrack.scrollLeft / Math.max(1, galleryTrack.clientWidth));
           i = Math.max(0, Math.min(total - 1, i));
           if (i !== fotoSelecionada) pintar(i);
         }, 80);
       }, { passive: true });
-      track.addEventListener("keydown", function (e) {
+      galleryTrack.addEventListener("keydown", function (e) {
         if (e.key === "ArrowLeft") { e.preventDefault(); ir(fotoSelecionada - 1); }
         else if (e.key === "ArrowRight") { e.preventDefault(); ir(fotoSelecionada + 1); }
       });
@@ -2323,10 +2324,18 @@
       // vazio.
       var seqPreparo = 0; // nº do preparo em curso — descarta resultado velho
       var srcDe = null; // src do arquivoPronto em cache (anti-reconversão)
-      function prepararFoto() {
+      prepararFoto = function prepararFoto() {
         var src = prefix + (photos[fotoSelecionada] || photos[0]);
         if (!src) { arquivoPronto = null; srcDe = null; return; }
+        if (!src) {
+          ++seqPreparo;
+          arquivoPronto = null;
+          srcDe = null;
+          return;
+        }
         if (srcDe === src) return; // já em cache (anti-reconversão)
+        arquivoPronto = null;
+        srcDe = null;
         var pedido = ++seqPreparo;
         fetch(src)
           .then(function (r) {
@@ -2336,14 +2345,16 @@
           .then(function (blob) {
             if (pedido !== seqPreparo) return; // corrida: seleção já mudou
             if (!blob || !blob.size) throw new Error("vazio");
-            arquivoPronto = new File([blob], nomeArquivo(),
+            arquivoPronto = new File([blob], nomeArquivo().slice(0, -4) +
+            (blob.type === "image/webp" ? ".webp" :
+             blob.type === "image/png" ? ".png" : ".jpg"),
               { type: blob.type || "image/jpeg" });
             srcDe = src;
           })
           .catch(function () {
             if (pedido === seqPreparo) { arquivoPronto = null; srcDe = null; }
           }); // o toque seguinte refaz a tentativa
-      }
+      };
       prepararFoto(); // página aberta: foto principal já preparada
 
       share.addEventListener("click", function (ev) {
@@ -2378,7 +2389,7 @@
           text: shareLegend(product),
           url: shareUrl(product, "compartilhamento")
         };
-        if (!(navigator.share && navigator.canShare)) {
+        if (!navigator.share) {
           nota("Este navegador não tem o menu de compartilhar — " +
             "baixei a foto embaixo (ou use Copiar link ao lado).");
           baixarFoto();
@@ -2397,7 +2408,9 @@
             shareUrl(product, "compartilhamento")
             // link de retorno DENTRO do text (4ª) — sem campo url com foto
         };
-        if (!navigator.canShare(comFoto)) {
+        if (!navigator.canShare ||
+            !navigator.canShare({ files: [arquivoPronto] }) ||
+            !navigator.canShare(comFoto)) {
           // Cenário C: sem anexo, o menu nativo segue com texto+link; a foto
           // fica à mão (toque longo nela para salvar).
           nota("Este navegador não permite anexar fotos — o menu abre com " +

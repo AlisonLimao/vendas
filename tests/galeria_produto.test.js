@@ -93,7 +93,7 @@ assert(/performance\.now\(\), dur = 250/.test(js) &&
   "4b. dinâmica: transição 250ms via rAF (sem bibliotecas)");
 assert(!/from ["']|require\(|swipe-\w|hammer|swiper/i.test(js),
   "4c. dinâmica: zero biblioteca pesada (vanilla)");
-assert(/Math\.round\(track\.scrollLeft \/ Math\.max\(1, track\.clientWidth\)\)/.test(js),
+assert(/Math\.round\(galleryTrack\.scrollLeft \/ Math\.max\(1, galleryTrack\.clientWidth\)\)/.test(js),
   "4d. dinâmica: scroll do gesto sincroniza (requisito 4)");
 
 // ── 5. APP.JS — divulgação compacta + telemetria compartilhar ≠ contato ──
