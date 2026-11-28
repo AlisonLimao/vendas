@@ -32,12 +32,14 @@ assert(
   !/window\.location\.href = share\.href;/.test(js),
   "sem navegação por código no Divulgar"
 );
-// 9ª: a âncora dinâmica troca o href wa.me pela PRÓPRIA URL do produto —
-// sem JS falho/sem handler, ela nunca abre WhatsApp.
+
+// P1: o controle nao pode navegar, mesmo sem handler.
 assert(
-  /esc\(shareUrl\(product, "compartilhamento"\)\) \+ '" id="share-wa">'/.test(js) &&
-    !js.includes("whatsappShareUrl(product)"),
-  "dinâmica: href da âncora = URL do produto (?o=compartilhamento), nunca wa.me"
+  js.includes('<button type="button" class="btn-share share-web" id="share-wa">') &&
+  js.includes('<span>Compartilhar</span></button>') &&
+  !js.includes('class="btn-share share-web" href=') &&
+  !js.includes("whatsappShareUrl(product)"),
+  "Compartilhar deve ser button, nunca ancora navegavel"
 );
 
 // 2. Payload principal (Cenário A, forma da 4ª): files + title + text COM o
@@ -219,13 +221,15 @@ assert(
     /if \(err && err\.name === "AbortError"\) return;/.test(inline),
   "estática: menu no toque (share síncrono) e cancelamento silencioso"
 );
-// 9ª: sem JS, o href estático da âncora é a própria URL do produto.
+
+// P1: mesma semantica na pagina estatica.
 assert(
+  exporter.includes('<button type="button" class="btn-share share-web" id="share-wa"') &&
+  exporter.includes('data-share-url="{copy_url}"') &&
+  !exporter.includes("share_href = copy_url") &&
   !/wa\.me\/\?text=/.test(inline) &&
-    !/share_static_msg/.test(exporter) &&
-    /share_text_attr = esc_html/.test(exporter) &&
-    /share_href = copy_url/.test(exporter),
-  "estática: Divulgar nunca abre WhatsApp por href (sem wa.me/?text= e sem share_static_msg)"
+  !/share_static_msg/.test(exporter),
+  "Compartilhar SSR deve ser button, sem navegacao implicita"
 );
 
 // 11. O bloco Divulgar fica logo APÓS O PREÇO (VDV-20261008-08, 2ª).

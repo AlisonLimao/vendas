@@ -54,7 +54,7 @@ assert(
  * (mandato W5: “quantidade real de anúncios no ar”), substituindo a regra R7
  * que ocultava vitrine com 1 oferta. Mudança de MARCAÇÃO GERADA apenas. */
 const gen = fs.readFileSync(
-  "C:/Users/Limao/projeto_telegram/scripts/export_catalogo_web.py", "utf8"
+  require("path").join(__dirname, "..", "..", "projeto_telegram", "scripts", "export_catalogo_web.py"), "utf8"
 );
 assert(
   /anúncio\{\??'s'\} no ar/.test(gen) || /no ar/.test(gen),

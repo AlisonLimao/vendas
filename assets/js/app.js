@@ -1930,15 +1930,13 @@
         : "") +
       // VDV-20261008-08 (correção Alison) — divulgação COMPACTA logo após o
       // preço (perto = a pessoa acha sem rolar): 2.6rem, Compartilhar
-      // (#share-wa — 9ª: href = URL do próprio produto, NUNCA wa.me; o
-      // handler sobrepõe com preventDefault) + Copiar link com confirmação.
+      // P1: compartilhar por button, sem navegacao implicita.
       // GA compartilhar_produto e a separação COMPARTILHAR ≠ CONTATO
       // (share vs contact_click R12) intactos.
       '<span class="action-label">Divulgar</span>' +
       '<div class="share-compact">' +
-      '<a class="btn-share share-web" href="' +
-      esc(shareUrl(product, "compartilhamento")) + '" id="share-wa">' +
-      ICON_SHARE + "<span>Compartilhar</span></a>" +
+      '<button type="button" class="btn-share share-web" id="share-wa">' +
+      ICON_SHARE + "<span>Compartilhar</span></button>" +
       '<button type="button" class="btn-share share-copy" id="copy-link-btn">' +
       ICON_LINK + '<span data-copy-label="Copiar link">Copiar link</span></button>' +
       "</div>" +
@@ -2315,6 +2313,7 @@
       prepararFoto(); // página aberta: foto principal já preparada
 
       share.addEventListener("click", function (ev) {
+        ev.preventDefault(); // Divulgar nunca navega: ou menu, ou nota/baixar
         track("compartilhar_produto", {
           produto_id: product.id,
           event_category: "compartilhamento",
@@ -2337,7 +2336,6 @@
         //   AbortError (fechou o menu) → nada acontece.
         // Limitação da spec (W3C): o app de DESTINO pode descartar a legenda —
         // a entrega real é confirmada no celular (matriz de teste do Alison).
-        ev.preventDefault(); // Divulgar nunca navega: ou menu, ou nota/baixar
         // VDV-20261011-01 (pedido do Alison): legenda em linhas — título,
         // Preço: e linha "Fornecedor:" (dono da oferta em assistido; nunca o
         // operador). shareLegend é o mesmo molde do data-share-text estático.
