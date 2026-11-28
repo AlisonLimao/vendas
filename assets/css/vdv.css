@@ -868,6 +868,7 @@ footer p { margin: .3rem 0; }
   border-radius: var(--radius-lg); background: var(--vdv-surface);
   border: 1px solid var(--vdv-border); box-shadow: var(--shadow-lift);
   aspect-ratio: 1 / 1; object-fit: contain; display: block; padding: .5rem;
+  height: auto;
 }
 /* Galeria do produto (VDV-20260903-03): principal + miniaturas clicáveis.
  * VDV-20261008-08 — navegação por gestos: o track é um scroller horizontal

@@ -82,18 +82,269 @@ assert(
     /product\.whatsapp && product\.whatsapp\.link/.test(js),
   "3. app.js preenche o sticky com o canal autorizado"
 );
+// VDV-203.4.26.3: comportamento verificado abaixo.
+// O rotulo visual aprovado passou a ser Telegram.
 assert(
-  /deepLink\("interesse", product\)/.test(js) &&
-    /Falar com o vendedor/.test(js),
-  "3. fallback do sticky: deep link do bot"
+  /deepLink\("interesse", product\)/.test(js),
+  "3. mecanismo de encaminhamento presente"
 );
 assert(/stickyEl\.hidden = false;/.test(js), "3. sticky revelado após preencher");
 
 // 4. Contrato de classes usado pelo template estático (zero-JS) do
 //    exportador — as duas superfícies compartilham o mesmo CSS.
-assert(
-  js.includes('btn-channel wa sticky-cta') && js.includes('btn-channel tg sticky-cta'),
-  "4. classes sticky-cta alinhadas ao template estático"
+// VDV-203.4.26.3: executar o renderer real da barra
+// com dependencias simuladas e sem comunicacao externa.
+const vm = require("node:vm");
+
+const stickyStart = 'var stickyEl = $("prod-sticky");';
+const stickyEnd = '// VDV-20260916-04: preenche';
+
+assert.strictEqual(js.split(stickyStart).length, 2);
+
+const start = js.indexOf(stickyStart);
+const end = js.indexOf(stickyEnd, start);
+
+assert(end > start, "delimitacao do renderer sticky");
+
+const stickyScript = new vm.Script(
+  js.slice(start, end),
+  { filename: "sticky-renderer-real.js" }
+);
+
+const bot = "https://example.invalid/bot/interesse_lab";
+const tg = "https://example.invalid/telegram";
+const wa = "https://example.invalid/whatsapp";
+const donoTg = "https://example.invalid/dono-telegram";
+const donoWa = "https://example.invalid/dono-whatsapp";
+
+const proprio = {
+  id: "lab",
+  minimum_order: 6,
+  telegram_contact: { link: tg },
+  whatsapp: { link: wa }
+};
+
+const casosSticky = [
+  {
+    nome: "proprio-duplo",
+    product: proprio,
+    assisted: false,
+    cc: null,
+    esperado: [["tg", tg], ["wa", wa]]
+  },
+  {
+    nome: "proprio-telegram",
+    product: {
+      id: "lab",
+      telegram_contact: { link: tg }
+    },
+    assisted: false,
+    cc: null,
+    esperado: [["tg", tg]]
+  },
+  {
+    nome: "proprio-whatsapp",
+    product: {
+      id: "lab",
+      whatsapp: { link: wa }
+    },
+    assisted: false,
+    cc: null,
+    esperado: [["tg", bot], ["wa", wa]]
+  },
+  {
+    nome: "proprio-sem-contato",
+    product: { id: "lab" },
+    assisted: false,
+    cc: null,
+    esperado: [["tg", bot]]
+  },
+  {
+    nome: "assistido-whatsapp",
+    product: proprio,
+    assisted: true,
+    cc: { tipo: "whatsapp", link: donoWa },
+    esperado: [["wa", donoWa]]
+  },
+  {
+    nome: "assistido-telegram",
+    product: proprio,
+    assisted: true,
+    cc: { tipo: "telegram", link: donoTg },
+    esperado: [["tg", donoTg]]
+  },
+  {
+    nome: "assistido-sem-contato",
+    product: proprio,
+    assisted: true,
+    cc: null,
+    esperado: [["tg", bot]]
+  },
+  {
+    nome: "assistido-canal-incompativel",
+    product: proprio,
+    assisted: true,
+    cc: {
+      tipo: "facebook",
+      link: "https://example.invalid/contato"
+    },
+    esperado: [["tg", bot]]
+  }
+];
+
+for (const caso of casosSticky) {
+  const eventos = [];
+  const classes = [];
+  const botoes = [];
+  let fallbackCalls = 0;
+
+  const elemento = {
+    hidden: true,
+    innerHTML: "",
+    classList: {
+      add: function (classe) {
+        classes.push(classe);
+      }
+    },
+    querySelectorAll: function (seletor) {
+      assert.strictEqual(seletor, ".sticky-cta");
+
+      const links = Array.from(
+        this.innerHTML.matchAll(
+          /<a class="btn-channel (wa|tg) sticky-cta"[^>]*href="([^"]+)"[^>]*>[\s\S]*?<span>([^<]+)<\/span><\/a>/g
+        )
+      );
+
+      for (const link of links) {
+        const botao = {
+          canal: link[1],
+          href: link[2],
+          rotulo: link[3],
+          click: null,
+          classList: {
+            contains: function (classe) {
+              return classe === link[1];
+            }
+          },
+          addEventListener: function (evento, fn) {
+            assert.strictEqual(evento, "click");
+            this.click = fn;
+          }
+        };
+
+        botoes.push(botao);
+      }
+
+      return botoes;
+    }
+  };
+
+  const contexto = {
+    $: function (id) {
+      assert.strictEqual(id, "prod-sticky");
+      return elemento;
+    },
+    product: caso.product,
+    assisted: caso.assisted,
+    cc: caso.cc,
+    isPecaUnica: false,
+
+    deepLink: function (acao, produto) {
+      assert.strictEqual(acao, "interesse");
+      assert.strictEqual(produto.id, caso.product.id);
+      fallbackCalls++;
+      return bot;
+    },
+
+    esc: String,
+
+    saleUnitSufixo: function () {
+      return "un";
+    },
+
+    priceLine: function (produto, html, minimum) {
+      assert.strictEqual(produto.id, caso.product.id);
+      assert.strictEqual(html, true);
+      assert.strictEqual(minimum, false);
+      return "R$ 85,90";
+    },
+
+    ICON_WHATSAPP: "",
+    ICON_TELEGRAM: "",
+
+    telemetria: function (nome, payload) {
+      eventos.push([
+        nome,
+        payload.product,
+        payload.channel
+      ]);
+    }
+  };
+
+  stickyScript.runInNewContext(
+    contexto,
+    { timeout: 1000 }
+  );
+
+  assert.strictEqual(elemento.hidden, false);
+  assert(classes.includes("vdv-sticky-dual"));
+  assert(elemento.innerHTML.includes("sticky-price"));
+
+  const obtido = botoes.map(function (b) {
+    return [b.canal, b.href];
+  });
+
+  assert.deepStrictEqual(
+    obtido,
+    caso.esperado,
+    caso.nome + ": canais e destinos"
+  );
+
+  assert.strictEqual(
+    (elemento.innerHTML.match(/<a\b/g) || []).length,
+    caso.esperado.length
+  );
+
+  assert.strictEqual(
+    fallbackCalls,
+    caso.esperado.filter(function (b) {
+      return b[1] === bot;
+    }).length
+  );
+
+  assert.strictEqual(
+    elemento.innerHTML.includes("vdv-sticky-min"),
+    caso.product.minimum_order > 1
+  );
+
+  const eventosEsperados = [];
+
+  for (const botao of botoes) {
+    const canal = botao.canal === "wa"
+      ? "whatsapp" : "telegram";
+
+    assert.strictEqual(
+      botao.rotulo,
+      canal === "whatsapp" ? "WhatsApp" : "Telegram"
+    );
+
+    assert.strictEqual(typeof botao.click, "function");
+
+    botao.click();
+
+    eventosEsperados.push(
+      ["contact_click", caso.product.id, canal],
+      [canal + "_click", caso.product.id, undefined]
+    );
+  }
+
+  assert.deepStrictEqual(eventos, eventosEsperados);
+
+  console.log("STICKY_COMPORTAMENTO_OK:", caso.nome);
+}
+
+console.log(
+  "CENARIOS_STICKY_APROVADOS:", casosSticky.length
 );
 
 // 5. Mobile-only: desktop esconde; mobile fixed com safe-area e padding no
