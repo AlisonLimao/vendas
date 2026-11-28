@@ -1,8 +1,243 @@
 {
-  "generated_at": "2026-11-27T18:38:18Z",
+  "generated_at": "2026-11-28T18:45:38Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 2,
+  "total": 7,
   "products": [
+    {
+      "id": "cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c",
+      "title": "Regata Feminina em Ponto Fang – Saldo de Estoque",
+      "description": "Regata feminina em poliéster, produzida em ponto fang, com gola pronta de máquina e modelagem confortável. Saldo de estoque com 20 peças disponíveis, apresentando pequenos defeitos. Uma ótima oportunidade para quem procura peças de tricô com preço acessível, seja para uso próprio ou revenda. Ideal para quem busca economia e boas oportunidades de compra.",
+      "category": {
+        "slug": "saldo_com_defeitos",
+        "name": "Saldo com defeitos",
+        "group": {
+          "slug": "saldos_e_ponta_de_estoque",
+          "name": "Saldos e ponta de estoque"
+        }
+      },
+      "price": "15.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Ana Maria",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c.jpg",
+      "images": [
+        "assets/products/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c.jpg",
+        "assets/products/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-2.jpg",
+        "assets/products/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-3.jpg",
+        "assets/products/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-4.jpg",
+        "assets/products/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-5.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c.webp",
+      "image_thumbs": [
+        "assets/products/thumb/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c.webp",
+        "assets/products/thumb/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-2.webp",
+        "assets/products/thumb/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-3.webp",
+        "assets/products/thumb/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-4.webp",
+        "assets/products/thumb/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c-5.webp"
+      ],
+      "offer_owner_name": "Ana Maria",
+      "authorization_confirmed": true,
+      "condition": {
+        "subtype": "saldo_com_defeitos",
+        "subtype_name": "Saldo com defeitos",
+        "note": "pontos catados, fio puxado"
+      },
+      "supplier_slug": "ana-maria-65dc1758",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Ana Maria",
+        "link": "https://wa.me/5535992688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Regata%20Feminina%20em%20Ponto%20Fang%20%E2%80%93%20Saldo%20de%20Estoque%22%0APre%C3%A7o%3A%20R%24%2015%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c/"
+      }
+    },
+    {
+      "id": "b39c71aa-4170-4ad2-abf6-868815fa016d",
+      "title": "Blusa Feminina em Tricô Meia Malha com Estampa de Ursinho",
+      "description": "Estilo, conforto e personalidade em uma peça cheia de charme! Blusa feminina em tricô com textura canelada, mangas curtas, gola redonda e acabamento ajustado na barra. Disponível em duas versões com estampas de ursinho, que trazem um toque moderno e descontraído. Perfeita para combinar com jeans, shorts ou saias, criando looks casuais e estilosos para o dia a dia, passeios e momentos especiais. Modelos disponíveis em quantidade limitada!",
+      "category": {
+        "slug": "saldo_sem_defeitos",
+        "name": "Saldo sem defeitos",
+        "group": {
+          "slug": "saldos_e_ponta_de_estoque",
+          "name": "Saldos e ponta de estoque"
+        }
+      },
+      "price": "15.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 50,
+      "days_since_confirmation": 0,
+      "seller_name": "Ana Maria",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/b39c71aa-4170-4ad2-abf6-868815fa016d.jpg",
+      "images": [
+        "assets/products/b39c71aa-4170-4ad2-abf6-868815fa016d.jpg",
+        "assets/products/b39c71aa-4170-4ad2-abf6-868815fa016d-2.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/b39c71aa-4170-4ad2-abf6-868815fa016d.webp",
+      "image_thumbs": [
+        "assets/products/thumb/b39c71aa-4170-4ad2-abf6-868815fa016d.webp",
+        "assets/products/thumb/b39c71aa-4170-4ad2-abf6-868815fa016d-2.webp"
+      ],
+      "offer_owner_name": "Ana Maria",
+      "authorization_confirmed": true,
+      "condition": {
+        "subtype": "saldo_sem_defeitos",
+        "subtype_name": "Saldo sem defeitos"
+      },
+      "supplier_slug": "ana-maria-65dc1758",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Ana Maria",
+        "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Blusa%20Feminina%20em%20Tric%C3%B4%20Meia%20Malha%20com%20Estampa%20de%20Ursinho%22%0APre%C3%A7o%3A%20R%24%2015%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/b39c71aa-4170-4ad2-abf6-868815fa016d/"
+      }
+    },
+    {
+      "id": "756a65fa-5fed-4724-8010-81e08651ac46",
+      "title": "Saia Longa Feminina em Tricô com Detalhes Vazados",
+      "description": "Elegância e leveza em uma peça versátil! Saia longa em malha de tricô, com cós ajustado, detalhe franzido e caimento fluido que valoriza o movimento. O acabamento com desenhos vazados na barra traz um charme especial. Perfeita para combinar com regatas, blusas básicas ou croppeds, criando looks para passeios, viagens e ocasiões casuais. Últimas 3 peças disponíveis, saldo de estoque sem defeitos.",
+      "category": {
+        "slug": "saldo_sem_defeitos",
+        "name": "Saldo sem defeitos",
+        "group": {
+          "slug": "saldos_e_ponta_de_estoque",
+          "name": "Saldos e ponta de estoque"
+        }
+      },
+      "price": "20.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 3,
+      "days_since_confirmation": 0,
+      "seller_name": "Ana Maria",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/756a65fa-5fed-4724-8010-81e08651ac46.jpg",
+      "images": [
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-2.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-3.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-4.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-5.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46.webp",
+      "image_thumbs": [
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-2.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-3.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-4.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-5.webp"
+      ],
+      "offer_owner_name": "Ana Maria",
+      "authorization_confirmed": true,
+      "condition": {
+        "subtype": "saldo_sem_defeitos",
+        "subtype_name": "Saldo sem defeitos"
+      },
+      "supplier_slug": "ana-maria-65dc1758",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Ana Maria",
+        "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Saia%20Longa%20Feminina%20em%20Tric%C3%B4%20com%20Detalhes%20Vazados%22%0APre%C3%A7o%3A%20R%24%2020%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/756a65fa-5fed-4724-8010-81e08651ac46/"
+      }
+    },
+    {
+      "id": "198739e2-ac9a-4694-bf81-55d5f56e4258",
+      "title": "Vestido Saida de praia",
+      "description": "Tricô vazado em Formas geométricas com tamanho midi soltinho e despojado a combinação perfeita pra sua praia consulte cores e tamanhos \nMe chame no WhatsApp e tire suas dúvidas",
+      "category": {
+        "slug": "vestido",
+        "name": "Vestido",
+        "group": {
+          "slug": "moda_e_malharia",
+          "name": "Moda e Malharia"
+        }
+      },
+      "price": "20.00",
+      "minimum_order": 2,
+      "offer_type": "atacado",
+      "availability": "pronta_entrega",
+      "quantity": 200,
+      "days_since_confirmation": 0,
+      "seller_name": "Ana Maria",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/198739e2-ac9a-4694-bf81-55d5f56e4258.jpg",
+      "images": [
+        "assets/products/198739e2-ac9a-4694-bf81-55d5f56e4258.jpg",
+        "assets/products/198739e2-ac9a-4694-bf81-55d5f56e4258-2.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/198739e2-ac9a-4694-bf81-55d5f56e4258.webp",
+      "image_thumbs": [
+        "assets/products/thumb/198739e2-ac9a-4694-bf81-55d5f56e4258.webp",
+        "assets/products/thumb/198739e2-ac9a-4694-bf81-55d5f56e4258-2.webp"
+      ],
+      "offer_owner_name": "Ana Maria",
+      "authorization_confirmed": true,
+      "supplier_slug": "ana-maria-65dc1758",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Ana Maria",
+        "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Vestido%20Saida%20de%20praia%22%0APre%C3%A7o%3A%20R%24%2020%2C00%20%28m%C3%ADn.%202%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/198739e2-ac9a-4694-bf81-55d5f56e4258/"
+      }
+    },
+    {
+      "id": "d49dee1e-27fa-4b23-9ed0-9f887a55b1fb",
+      "title": "Calça Feminina em Modal Canelado Reta",
+      "description": "Calça feminina em modal canelado, com cintura alta, cós largo e modelagem reta. A textura vertical alonga visualmente a peça e traz um caimento elegante, confortável e versátil, ideal para produções casuais ou mais arrumadas. Consulte cores e disponibilidade pelo WhatsApp ou Telegram.",
+      "category": {
+        "slug": "calca",
+        "name": "Calça",
+        "group": {
+          "slug": "moda_e_malharia",
+          "name": "Moda e Malharia"
+        }
+      },
+      "price": "30.00",
+      "minimum_order": 6,
+      "offer_type": "atacado",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Ana maria",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb.jpg",
+      "images": [
+        "assets/products/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb.webp",
+      "offer_owner_name": "Ana maria",
+      "authorization_confirmed": true,
+      "supplier_slug": "ana-maria-65dc1758",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Ana maria",
+        "link": "https://wa.me/5535992688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Cal%C3%A7a%20Feminina%20em%20Modal%20Canelado%20Reta%22%0APre%C3%A7o%3A%20R%24%2030%2C00%20%28m%C3%ADn.%206%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/d49dee1e-27fa-4b23-9ed0-9f887a55b1fb/"
+      }
+    },
     {
       "id": "615283d7-5961-4308-8310-732d2863aa1e",
       "title": "Vestido Longo de Alças com Decote V Rendado",
@@ -20,7 +255,7 @@
       "offer_type": "atacado",
       "availability": "sob_pedido",
       "quantity": 20,
-      "days_since_confirmation": 9,
+      "days_since_confirmation": 10,
       "seller_name": "Sarah Tricô",
       "city": "Monte Sião",
       "state": "MG",
@@ -58,7 +293,7 @@
       "offer_type": "atacado",
       "availability": "sob_pedido",
       "quantity": 20,
-      "days_since_confirmation": 9,
+      "days_since_confirmation": 10,
       "seller_name": "Sarah Tricô",
       "city": "Monte Sião",
       "state": "MG",
@@ -84,18 +319,35 @@
     {
       "slug": "moda_e_malharia",
       "name": "Moda e Malharia",
-      "total": 2,
+      "total": 4,
       "products": [
+        "198739e2-ac9a-4694-bf81-55d5f56e4258",
+        "d49dee1e-27fa-4b23-9ed0-9f887a55b1fb",
         "615283d7-5961-4308-8310-732d2863aa1e",
         "37af510b-2728-4643-916a-7cca3d8d0735"
+      ]
+    },
+    {
+      "slug": "saldos_e_ponta_de_estoque",
+      "name": "Saldos e ponta de estoque",
+      "total": 3,
+      "products": [
+        "cca9f21a-b073-4c0e-aa98-b4f45d0e9f0c",
+        "b39c71aa-4170-4ad2-abf6-868815fa016d",
+        "756a65fa-5fed-4724-8010-81e08651ac46"
       ]
     }
   ],
   "category_pages": [
     {
+      "slug": "saldos_e_ponta_de_estoque",
+      "name": "Saldos e ponta de estoque",
+      "total": 3
+    },
+    {
       "slug": "moda_e_malharia",
       "name": "Moda e Malharia",
-      "total": 2
+      "total": 4
     }
   ]
 }
