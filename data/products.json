@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T13:07:22Z",
+  "generated_at": "2026-12-01T13:38:13Z",
   "bot_username": "vitrine_vendasbot",
   "total": 7,
   "products": [
@@ -255,7 +255,7 @@
       "offer_type": "atacado",
       "availability": "sob_pedido",
       "quantity": 20,
-      "days_since_confirmation": 12,
+      "days_since_confirmation": 13,
       "seller_name": "Sarah Tricô",
       "city": "Monte Sião",
       "state": "MG",
@@ -293,7 +293,7 @@
       "offer_type": "atacado",
       "availability": "sob_pedido",
       "quantity": 20,
-      "days_since_confirmation": 12,
+      "days_since_confirmation": 13,
       "seller_name": "Sarah Tricô",
       "city": "Monte Sião",
       "state": "MG",
