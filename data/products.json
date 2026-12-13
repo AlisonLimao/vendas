@@ -1,8 +1,47 @@
 {
-  "generated_at": "2026-12-13T15:26:01Z",
+  "generated_at": "2026-12-13T15:32:33Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 8,
+  "total": 9,
   "products": [
+    {
+      "id": "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
+      "title": "Kit de Enfeites Natalinos com Bandeja – Impressão 3D",
+      "description": "Kit decorativo natalino produzido por impressão 3D, composto por enfeites coloridos acompanhados de bandeja. Ideal para decorar mesas, aparadores e ambientes, trazendo charme e alegria às celebrações de Natal. Disponível em duas versões: bandeja com 3 enfeites por R$ 60,00 ou com 4 enfeites por R$ 70,00. Produzido sob encomenda, com prazo de fabricação de 5 dias.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "70.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "sob_pedido",
+      "quantity": 1,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/14d5a86d-7f29-43b0-98e2-d152e843f5d4.jpg",
+      "images": [
+        "assets/products/14d5a86d-7f29-43b0-98e2-d152e843f5d4.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": true,
+      "image_thumb": "assets/products/thumb/14d5a86d-7f29-43b0-98e2-d152e843f5d4.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Kit%20de%20Enfeites%20Natalinos%20com%20Bandeja%20%E2%80%93%20Impress%C3%A3o%203D%22%0APre%C3%A7o%3A%20R%24%2070%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/14d5a86d-7f29-43b0-98e2-d152e843f5d4/"
+      }
+    },
     {
       "id": "7d7bf748-7680-4946-9cda-363756782a68",
       "title": "Guitarrista – Miniatura Decorativa 3D",
@@ -330,8 +369,9 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 8,
+      "total": 9,
       "products": [
+        "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
         "7d7bf748-7680-4946-9cda-363756782a68",
         "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
         "e010c367-99d7-40b0-9053-301266410036",
@@ -346,22 +386,22 @@
   "home_composition": {
     "version": 1,
     "new_products": [
+      "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
       "7d7bf748-7680-4946-9cda-363756782a68",
       "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
-      "e010c367-99d7-40b0-9053-301266410036",
-      "533b1624-3810-4417-8442-b1cfbad73f00"
+      "e010c367-99d7-40b0-9053-301266410036"
     ],
     "category_previews": [
       {
         "slug": "impressao_3d",
-        "total": 8,
+        "total": 9,
         "products": [
+          "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
           "7d7bf748-7680-4946-9cda-363756782a68",
           "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
           "e010c367-99d7-40b0-9053-301266410036",
           "533b1624-3810-4417-8442-b1cfbad73f00",
-          "e354fd78-5de7-4c88-91f7-53838cbea7de",
-          "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f"
+          "e354fd78-5de7-4c88-91f7-53838cbea7de"
         ]
       }
     ]
@@ -370,7 +410,7 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 8
+      "total": 9
     }
   ]
 }
