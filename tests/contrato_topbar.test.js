@@ -155,7 +155,24 @@ var GERADAS = [];
     GERADAS.push({ path: p, html: html, tipo: dir });
   });
 });
-assert(GERADAS.length > 0, "ao menos 1 página gerada viva commitada");
+// Contrato de catálogo vazio (incidente 13/12/2026): vitrine legalmente
+// vazia é publicável SOMENTE com a assinatura do exportador
+// (products.json.catalog_state.state === "vazio_verificado" + total === 0).
+// products.json vazio SEM a assinatura continua quebrando o contrato — a
+// proteção contra perda indevida NÃO foi enfraquecida.
+var produtosJson = JSON.parse(
+  fs.readFileSync(path.join(R, "data", "products.json"), "utf8")
+);
+var assinaturaVazio = produtosJson.catalog_state || null;
+var vazioVerificado =
+  produtosJson.total === 0 &&
+  assinaturaVazio &&
+  assinaturaVazio.state === "vazio_verificado" &&
+  assinaturaVazio.checked_at;
+assert(
+  GERADAS.length > 0 || vazioVerificado,
+  "ao menos 1 página gerada viva commitada — ou catálogo vazio com assinatura vazio_verificado"
+);
 GERADAS.forEach(function (e) {
   var n = e.path, html = e.html, produto = e.tipo === "produto";
   assert(CANON_NAV.test(html), n + ": topnav com aria-label");
