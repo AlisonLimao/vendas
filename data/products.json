@@ -1,13 +1,130 @@
 {
-  "generated_at": "2026-12-13T14:34:05Z",
+  "generated_at": "2026-12-13T14:50:49Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 0,
-  "products": [],
-  "bands": [],
+  "total": 2,
+  "products": [
+    {
+      "id": "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
+      "title": "Jesus Sentado - Miniatura 3D",
+      "description": "Miniatura de Jesus em posição sentada, com túnica branca, faixa vermelha e expressão acolhedora. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Seu formato permite decorar bordas de prateleiras, mesas, nichos e cantinhos de oração. Uma delicada representação de fé, amor e esperança, ideal para presentear ou trazer significado à decoração.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "10.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63.jpg",
+      "images": [
+        "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63.jpg",
+        "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": true,
+      "image_thumb": "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp",
+      "sale_unit": "unidade",
+      "image_thumbs": [
+        "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp",
+        "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.webp"
+      ],
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Jesus%20Sentado%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/1c69d7b1-4228-4d13-b215-67edfcd0bb63/"
+      }
+    },
+    {
+      "id": "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba",
+      "title": "Jesus Bom Pastor - Miniatura 3D",
+      "description": "Miniatura de Jesus Bom Pastor, representado com uma ovelhinha nos braços, simbolizando amor, cuidado e proteção. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Ideal para decoração de pequenos espaços, cantinhos de oração, lembrancinhas religiosas ou para presentear alguém especial. Uma delicada representação de fé e carinho.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "10.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.jpg",
+      "images": [
+        "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.jpg",
+        "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba-2.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": true,
+      "image_thumb": "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.webp",
+      "sale_unit": "unidade",
+      "image_thumbs": [
+        "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.webp",
+        "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba-2.webp"
+      ],
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Jesus%20Bom%20Pastor%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba/"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "slug": "impressao_3d",
+      "name": "Impressão 3D",
+      "total": 2,
+      "products": [
+        "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
+        "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
+      ]
+    }
+  ],
   "home_composition": {
     "version": 1,
-    "new_products": [],
-    "category_previews": []
+    "new_products": [
+      "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
+      "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
+    ],
+    "category_previews": [
+      {
+        "slug": "impressao_3d",
+        "total": 2,
+        "products": [
+          "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
+          "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
+        ]
+      }
+    ]
   },
-  "category_pages": []
+  "category_pages": [
+    {
+      "slug": "impressao_3d",
+      "name": "Impressão 3D",
+      "total": 2
+    }
+  ]
 }
