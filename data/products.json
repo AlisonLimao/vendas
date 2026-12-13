@@ -1,8 +1,86 @@
 {
-  "generated_at": "2026-12-13T14:50:49Z",
+  "generated_at": "2026-12-13T15:04:25Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 2,
+  "total": 4,
   "products": [
+    {
+      "id": "e354fd78-5de7-4c88-91f7-53838cbea7de",
+      "title": "São Francisco de Assis - Escultura 3D",
+      "description": "Escultura de São Francisco de Assis produzida por impressão 3D, representando sua devoção, humildade e amor pela natureza. Uma peça decorativa com significado religioso, ideal para compor ambientes, altares e cantinhos de oração ou presentear pessoas especiais. Produzida sob encomenda, com prazo de fabricação de 5 dias após a confirmação do pedido.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "60.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "sob_pedido",
+      "quantity": 1,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg",
+      "images": [
+        "assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": true,
+      "image_thumb": "assets/products/thumb/e354fd78-5de7-4c88-91f7-53838cbea7de.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22S%C3%A3o%20Francisco%20de%20Assis%20-%20Escultura%203D%22%0APre%C3%A7o%3A%20R%24%2060%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/e354fd78-5de7-4c88-91f7-53838cbea7de/"
+      }
+    },
+    {
+      "id": "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
+      "title": "Nossa Senhora Aparecida - Miniatura 3D",
+      "description": "Miniatura de Nossa Senhora Aparecida em posição sentada, com mãos unidas em oração, manto azul e detalhes dourados. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Ideal para decorar prateleiras, mesas e cantinhos de oração, presentear pessoas especiais ou oferecer como lembrança religiosa. Uma delicada representação de fé, devoção e proteção.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "10.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg",
+      "images": [
+        "assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": true,
+      "image_thumb": "assets/products/thumb/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Nossa%20Senhora%20Aparecida%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f/"
+      }
+    },
     {
       "id": "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
       "title": "Jesus Sentado - Miniatura 3D",
@@ -96,8 +174,10 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 2,
+      "total": 4,
       "products": [
+        "e354fd78-5de7-4c88-91f7-53838cbea7de",
+        "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
         "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
         "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
       ]
@@ -106,14 +186,18 @@
   "home_composition": {
     "version": 1,
     "new_products": [
+      "e354fd78-5de7-4c88-91f7-53838cbea7de",
+      "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
       "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
       "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
     ],
     "category_previews": [
       {
         "slug": "impressao_3d",
-        "total": 2,
+        "total": 4,
         "products": [
+          "e354fd78-5de7-4c88-91f7-53838cbea7de",
+          "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
           "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
           "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
         ]
@@ -124,7 +208,7 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 2
+      "total": 4
     }
   ]
 }

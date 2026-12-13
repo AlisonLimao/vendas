@@ -126,7 +126,36 @@ Fornecedor: Imprima 3D" data-share-url="https://vitrinedevenda.com.br/produto/11
     </div>
   </div>
 
-<section class="prod-qa" id="perguntas"><h2>Perguntas ao fornecedor</h2><p class="qa-empty">Nenhuma pergunta respondida ainda.</p><p class="qa-help">O envio de perguntas está indisponível neste momento.</p></section>  <p class="prod-more"><a href="../../categoria/impressao_3d/">Mais em Impressão 3D &rarr;</a></p>
+<section class="prod-qa" id="perguntas"><h2>Perguntas ao fornecedor</h2><p class="qa-empty">Nenhuma pergunta respondida ainda.</p><p class="qa-help">O envio de perguntas está indisponível neste momento.</p></section>  <section class="prod-related" aria-label="Continue explorando">
+    <h2>Continue explorando</h2>
+    <div class="grid">
+    <a class="card" href="../../produto/e354fd78-5de7-4c88-91f7-53838cbea7de/">
+      <img src="../../assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg" srcset="../../assets/products/thumb/e354fd78-5de7-4c88-91f7-53838cbea7de.webp 400w" sizes="(max-width: 767px) 46vw, 276px" class="card-img-contain" alt="São Francisco de Assis - Escultura 3D" decoding="async">
+      <div class="card-body">
+        <h3 class="card-title">São Francisco de Assis - Escultura 3D</h3>
+        <p class="card-meta">Sob pedido</p>
+        <p class="card-price">R$ 60,00 / un</p>
+      </div>
+    </a>
+    <a class="card" href="../../produto/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f/">
+      <img src="../../assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg" srcset="../../assets/products/thumb/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.webp 400w" sizes="(max-width: 767px) 46vw, 276px" class="card-img-contain" alt="Nossa Senhora Aparecida - Miniatura 3D" decoding="async">
+      <div class="card-body">
+        <h3 class="card-title">Nossa Senhora Aparecida - Miniatura 3D</h3>
+        <p class="card-meta">Pronta entrega</p>
+        <p class="card-price">R$ 10,00 / un</p>
+      </div>
+    </a>
+    <a class="card" href="../../produto/1c69d7b1-4228-4d13-b215-67edfcd0bb63/">
+      <div class="card-gal"><span class="card-gal-arrow card-gal-prev" role="button" tabindex="0" aria-label="Foto anterior">‹</span><span class="card-gal-arrow card-gal-next" role="button" tabindex="0" aria-label="Próxima foto">›</span><div class="card-gal-track" tabindex="0" role="group" aria-label="Fotos do produto — deslize"><div class="card-gal-slide"><img src="../../assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63.jpg" srcset="../../assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp 400w" sizes="(max-width: 767px) 46vw, 276px" class="card-img-contain" decoding="async" alt="Jesus Sentado - Miniatura 3D"></div><div class="card-gal-slide"><img src="../../assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.jpg" srcset="../../assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.webp 400w" sizes="(max-width: 767px) 46vw, 276px" class="card-img-contain" loading="lazy" decoding="async" alt=""></div></div><div class="card-gal-dots" aria-hidden="true"><i class="is-on"></i><i></i></div></div>
+      <div class="card-body">
+        <h3 class="card-title">Jesus Sentado - Miniatura 3D</h3>
+        <p class="card-meta">Pronta entrega</p>
+        <p class="card-price">R$ 10,00 / un</p>
+      </div>
+    </a>
+    </div>
+  </section>
+  <p class="prod-more"><a href="../../categoria/impressao_3d/">Mais em Impressão 3D &rarr;</a></p>
   <p class="prod-more">
     <a href="../index.html?id=11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba">Ver na vitrine interativa</a>
   </p>
@@ -382,6 +411,57 @@ Fornecedor: Imprima 3D" data-share-url="https://vitrinedevenda.com.br/produto/11
       }
     });
   }
+})();
+</script><script>
+(function () {
+  function galIndice(track) {
+    return Math.max(0, Math.min(track.children.length - 1,
+      Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+  }
+  function pintarDots(track) {
+    var box = track.parentElement &&
+      track.parentElement.querySelector(".card-gal-dots");
+    if (!box) return;
+    var idx = galIndice(track);
+    Array.prototype.forEach.call(box.children, function (dot, k) {
+      dot.classList.toggle("is-on", k === idx);
+    });
+  }
+  function rolar(track, dir) {
+    if (!track || !track.children.length) return;
+    var largura = Math.max(1, track.clientWidth);
+    var alvo = Math.max(0, Math.min(
+      (track.children.length - 1) * largura,
+      track.scrollLeft + dir * largura
+    ));
+    track.scrollBy({ left: alvo - track.scrollLeft, behavior: "smooth" });
+    pintarDots(track);
+  }
+  document.addEventListener("scroll", function (ev) {
+    var t = ev.target;
+    if (t instanceof Element && t.classList.contains("card-gal-track")) {
+      pintarDots(t);
+    }
+  }, { capture: true, passive: true });
+  function noArquivo(ev) {
+    var t = ev.target;
+    if (!(t instanceof Element)) return false;
+    var s = t.closest(".card-gal-arrow");
+    if (!s) return false;
+    ev.stopPropagation();
+    ev.preventDefault();
+    var gal = s.closest(".card-gal");
+    if (gal) {
+      rolar(gal.querySelector(".card-gal-track"),
+        s.classList.contains("card-gal-prev") ? -1 : 1);
+    }
+    return true;
+  }
+  document.addEventListener("click", function (ev) { noArquivo(ev); }, true);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    noArquivo(ev);
+  }, true);
 })();
 </script><script>
 (function () {
