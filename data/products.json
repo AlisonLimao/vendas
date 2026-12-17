@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T18:25:32Z",
+  "generated_at": "2026-12-17T21:27:37Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 9,
+  "total": 10,
   "products": [
     {
       "id": "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
@@ -363,9 +363,64 @@
         "nome": "Imprima 3D",
         "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Jesus%20Bom%20Pastor%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba/"
       }
+    },
+    {
+      "id": "b39c71aa-4170-4ad2-abf6-868815fa016d",
+      "title": "Blusa Feminina em Tricô Meia Malha com Estampa de Ursinho",
+      "description": "Estilo, conforto e personalidade em uma peça cheia de charme! Blusa feminina em tricô com textura canelada, mangas curtas, gola redonda e acabamento ajustado na barra. Disponível em duas versões com estampas de ursinho, que trazem um toque moderno e descontraído. Perfeita para combinar com jeans, shorts ou saias, criando looks casuais e estilosos para o dia a dia, passeios e momentos especiais. Modelos disponíveis em quantidade limitada!",
+      "category": {
+        "slug": "saldo_sem_defeitos",
+        "name": "Saldo sem defeitos",
+        "group": {
+          "slug": "saldos_e_ponta_de_estoque",
+          "name": "Saldos e ponta de estoque"
+        }
+      },
+      "price": "15.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 50,
+      "days_since_confirmation": 0,
+      "seller_name": "Ana Maria",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/b39c71aa-4170-4ad2-abf6-868815fa016d.jpg",
+      "images": [
+        "assets/products/b39c71aa-4170-4ad2-abf6-868815fa016d.jpg",
+        "assets/products/b39c71aa-4170-4ad2-abf6-868815fa016d-2.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/b39c71aa-4170-4ad2-abf6-868815fa016d.webp",
+      "image_thumbs": [
+        "assets/products/thumb/b39c71aa-4170-4ad2-abf6-868815fa016d.webp",
+        "assets/products/thumb/b39c71aa-4170-4ad2-abf6-868815fa016d-2.webp"
+      ],
+      "offer_owner_name": "Ana Maria",
+      "authorization_confirmed": true,
+      "condition": {
+        "subtype": "saldo_sem_defeitos",
+        "subtype_name": "Saldo sem defeitos"
+      },
+      "supplier_slug": "ana-maria-65dc1758",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Ana Maria",
+        "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Blusa%20Feminina%20em%20Tric%C3%B4%20Meia%20Malha%20com%20Estampa%20de%20Ursinho%22%0APre%C3%A7o%3A%20R%24%2015%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/b39c71aa-4170-4ad2-abf6-868815fa016d/"
+      }
     }
   ],
   "bands": [
+    {
+      "slug": "saldos_e_ponta_de_estoque",
+      "name": "Saldos e ponta de estoque",
+      "total": 1,
+      "products": [
+        "b39c71aa-4170-4ad2-abf6-868815fa016d"
+      ]
+    },
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
@@ -393,6 +448,13 @@
     ],
     "category_previews": [
       {
+        "slug": "saldos_e_ponta_de_estoque",
+        "total": 1,
+        "products": [
+          "b39c71aa-4170-4ad2-abf6-868815fa016d"
+        ]
+      },
+      {
         "slug": "impressao_3d",
         "total": 9,
         "products": [
@@ -411,6 +473,11 @@
       "slug": "impressao_3d",
       "name": "Impressão 3D",
       "total": 9
+    },
+    {
+      "slug": "saldos_e_ponta_de_estoque",
+      "name": "Saldos e ponta de estoque",
+      "total": 1
     }
   ]
 }
