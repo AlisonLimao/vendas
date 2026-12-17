@@ -2441,6 +2441,11 @@
             copiarLink.classList.remove("is-copied");
             if (rotulo) rotulo.textContent = "Copiar link";
           }, 2500);
+          // VDV-INTEL-004 (17/12): copiar link é ação de compartilhar —
+          // emissor compartilhado: consentida (com aceite) + operacional
+          // (sempre). Registra SOMENTE após cópia bem-sucedida.
+          telemetria("share", { product: product.id });
+          sinal("share", { product: product.id });
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(pronto);
