@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:47:13Z",
+  "generated_at": "2026-12-20T21:47:26Z",
   "bot_username": "vitrine_vendasbot",
   "total": 10,
   "products": [
@@ -20,7 +20,7 @@
       "offer_type": "varejo",
       "availability": "sob_pedido",
       "quantity": 1,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -29,7 +29,7 @@
         "assets/products/14d5a86d-7f29-43b0-98e2-d152e843f5d4.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/14d5a86d-7f29-43b0-98e2-d152e843f5d4.webp",
       "sale_unit": "unidade",
       "offer_owner_name": "Imprima 3D",
@@ -59,7 +59,7 @@
       "offer_type": "varejo",
       "availability": "sob_pedido",
       "quantity": 1,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -68,7 +68,7 @@
         "assets/products/7d7bf748-7680-4946-9cda-363756782a68.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/7d7bf748-7680-4946-9cda-363756782a68.webp",
       "sale_unit": "unidade",
       "offer_owner_name": "Imprima 3D",
@@ -98,7 +98,7 @@
       "offer_type": "varejo",
       "availability": "sob_pedido",
       "quantity": 1,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -107,7 +107,7 @@
         "assets/products/b6bb969a-5723-40f6-bd63-23168cdc2b7f.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/b6bb969a-5723-40f6-bd63-23168cdc2b7f.webp",
       "sale_unit": "unidade",
       "offer_owner_name": "Imprima 3D",
@@ -137,7 +137,7 @@
       "offer_type": "varejo",
       "availability": "sob_pedido",
       "quantity": 1,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -146,7 +146,7 @@
         "assets/products/e010c367-99d7-40b0-9053-301266410036.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/e010c367-99d7-40b0-9053-301266410036.webp",
       "sale_unit": "unidade",
       "offer_owner_name": "Imprima 3D",
@@ -176,7 +176,7 @@
       "offer_type": "varejo",
       "availability": "sob_pedido",
       "quantity": 1,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -185,7 +185,7 @@
         "assets/products/533b1624-3810-4417-8442-b1cfbad73f00.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/533b1624-3810-4417-8442-b1cfbad73f00.webp",
       "sale_unit": "unidade",
       "offer_owner_name": "Imprima 3D",
@@ -215,7 +215,7 @@
       "offer_type": "varejo",
       "availability": "sob_pedido",
       "quantity": 1,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -224,7 +224,7 @@
         "assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/e354fd78-5de7-4c88-91f7-53838cbea7de.webp",
       "sale_unit": "unidade",
       "offer_owner_name": "Imprima 3D",
@@ -254,7 +254,7 @@
       "offer_type": "varejo",
       "availability": "pronta_entrega",
       "quantity": 20,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -263,7 +263,7 @@
         "assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.webp",
       "sale_unit": "unidade",
       "offer_owner_name": "Imprima 3D",
@@ -293,7 +293,7 @@
       "offer_type": "varejo",
       "availability": "pronta_entrega",
       "quantity": 20,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -303,7 +303,7 @@
         "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp",
       "sale_unit": "unidade",
       "image_thumbs": [
@@ -337,7 +337,7 @@
       "offer_type": "varejo",
       "availability": "pronta_entrega",
       "quantity": 20,
-      "days_since_confirmation": 6,
+      "days_since_confirmation": 7,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -347,7 +347,7 @@
         "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba-2.jpg"
       ],
       "publication_mode": "assisted_for_third_party",
-      "is_new": true,
+      "is_new": false,
       "image_thumb": "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.webp",
       "sale_unit": "unidade",
       "image_thumbs": [
@@ -381,7 +381,7 @@
       "offer_type": "varejo",
       "availability": "pronta_entrega",
       "quantity": 50,
-      "days_since_confirmation": 2,
+      "days_since_confirmation": 3,
       "seller_name": "Ana Maria",
       "city": "Monte Sião",
       "state": "MG",
@@ -440,12 +440,7 @@
   ],
   "home_composition": {
     "version": 1,
-    "new_products": [
-      "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
-      "7d7bf748-7680-4946-9cda-363756782a68",
-      "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
-      "e010c367-99d7-40b0-9053-301266410036"
-    ],
+    "new_products": [],
     "category_previews": [
       {
         "slug": "saldos_e_ponta_de_estoque",
