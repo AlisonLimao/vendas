@@ -1,8 +1,56 @@
 {
-  "generated_at": "2026-12-24T21:48:37Z",
+  "generated_at": "2026-12-25T11:22:10Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 10,
+  "total": 11,
   "products": [
+    {
+      "id": "898e0170-58f7-44dd-b9f7-a415f40e64df",
+      "title": "São Francisco de Assis – Miniatura 3D",
+      "description": "Miniatura de São Francisco de Assis produzida por impressão 3D, com 5 cm de altura e acabamento colorido. Representa a fé, a humildade e o amor pela natureza e pelos animais. Ideal para decorar pequenos espaços, cantinhos de oração ou presentear pessoas especiais. Uma delicada lembrança religiosa, disponível à pronta entrega.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "10.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 10,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/898e0170-58f7-44dd-b9f7-a415f40e64df.jpg",
+      "images": [
+        "assets/products/898e0170-58f7-44dd-b9f7-a415f40e64df.jpg",
+        "assets/products/898e0170-58f7-44dd-b9f7-a415f40e64df-2.jpg",
+        "assets/products/898e0170-58f7-44dd-b9f7-a415f40e64df-3.jpg",
+        "assets/products/898e0170-58f7-44dd-b9f7-a415f40e64df-4.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": true,
+      "image_thumb": "assets/products/thumb/898e0170-58f7-44dd-b9f7-a415f40e64df.webp",
+      "sale_unit": "unidade",
+      "image_thumbs": [
+        "assets/products/thumb/898e0170-58f7-44dd-b9f7-a415f40e64df.webp",
+        "assets/products/thumb/898e0170-58f7-44dd-b9f7-a415f40e64df-2.webp",
+        "assets/products/thumb/898e0170-58f7-44dd-b9f7-a415f40e64df-3.webp",
+        "assets/products/thumb/898e0170-58f7-44dd-b9f7-a415f40e64df-4.webp"
+      ],
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22S%C3%A3o%20Francisco%20de%20Assis%20%E2%80%93%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/898e0170-58f7-44dd-b9f7-a415f40e64df/"
+      }
+    },
     {
       "id": "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
       "title": "Kit de Enfeites Natalinos com Bandeja – Impressão 3D",
@@ -424,8 +472,9 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 9,
+      "total": 10,
       "products": [
+        "898e0170-58f7-44dd-b9f7-a415f40e64df",
         "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
         "7d7bf748-7680-4946-9cda-363756782a68",
         "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
@@ -440,7 +489,9 @@
   ],
   "home_composition": {
     "version": 1,
-    "new_products": [],
+    "new_products": [
+      "898e0170-58f7-44dd-b9f7-a415f40e64df"
+    ],
     "category_previews": [
       {
         "slug": "saldos_e_ponta_de_estoque",
@@ -451,14 +502,14 @@
       },
       {
         "slug": "impressao_3d",
-        "total": 9,
+        "total": 10,
         "products": [
+          "898e0170-58f7-44dd-b9f7-a415f40e64df",
           "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
           "7d7bf748-7680-4946-9cda-363756782a68",
           "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
           "e010c367-99d7-40b0-9053-301266410036",
-          "533b1624-3810-4417-8442-b1cfbad73f00",
-          "e354fd78-5de7-4c88-91f7-53838cbea7de"
+          "533b1624-3810-4417-8442-b1cfbad73f00"
         ]
       }
     ]
@@ -467,7 +518,7 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 9
+      "total": 10
     },
     {
       "slug": "saldos_e_ponta_de_estoque",
