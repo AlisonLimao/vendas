@@ -1025,86 +1025,32 @@ body[data-page="home"] #home-novidades[hidden] {
 }
 
 
-/* VDV LAB - Home V4: grades comerciais */
 
-body[data-page="home"] #home-novidades-grid,
+/* VDV DESIGN 001 | grade exclusiva da Home */
 body[data-page="home"] #bandas .grid {
-    display: grid;
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr)) !important;
-    gap: .75rem;
-    width: 100%;
-    justify-content: start;
-    align-items: stretch;
+  --colunas: 2;
+  display:grid;
+  grid-template-columns:repeat(var(--colunas), minmax(0,1fr));
+  gap:clamp(.625rem,1.15vw,1rem);
+  align-items:stretch;
 }
-
-body[data-page="home"] #home-novidades-grid .card-wrap,
-body[data-page="home"] #home-novidades-grid .card,
-body[data-page="home"] #bandas .card-wrap,
-body[data-page="home"] #bandas .card {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
+body[data-page="home"] #bandas :is(.card-wrap,.card) {
+  min-width:0; width:100%; max-width:none;
 }
-
-/* Telas muito estreitas */
-
-@media (max-width: 319px) {
-    body[data-page="home"] #home-novidades-grid,
-    body[data-page="home"] #bandas .grid {
-        grid-template-columns:
-            minmax(0, 1fr) !important;
-    }
+@media(max-width:319px){body[data-page="home"] #bandas .grid{--colunas:1}}
+@media(min-width:720px){body[data-page="home"] #bandas .grid{--colunas:3}}
+@media(min-width:1280px){body[data-page="home"] #bandas .grid{--colunas:6}}
+body[data-page="home"] #bandas .grid.grade-curta {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));
 }
-
-/* Tablets */
-
-@media (min-width: 720px) {
-    body[data-page="home"] #bandas .grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr)) !important;
-        gap: 1rem;
-    }
-
-    body[data-page="home"] #home-novidades-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr)) !important;
-        gap: 1rem;
-    }
-
-    body[data-page="home"] #section-bandas .card-price small,
-    body[data-page="home"] #home-novidades .card-price small {
-        display: block;
-        font-size: .85rem;
-        margin-top: .2rem;
-    }
+body[data-page="home"] #bandas .grade-curta .card {
+  display:grid; grid-template-columns:38% minmax(0,1fr); align-items:center;
 }
-
-/* Desktop intermediario */
-
-@media (min-width: 1024px) {
-    body[data-page="home"] #home-novidades-grid {
-        grid-template-columns:
-            repeat(4, minmax(0, 18rem)) !important;
-        justify-content: center;
-    }
+body[data-page="home"] #bandas .grade-curta .card > :first-child {
+  width:100%; min-width:0; max-height:15rem; object-fit:contain;
 }
-
-/* Desktop amplo */
-
-@media (min-width: 1280px) {
-    body[data-page="home"] #bandas .grid {
-        grid-template-columns:
-            repeat(6, minmax(0, 1fr)) !important;
-    }
-
-    body[data-page="home"] #bandas .card-price {
-        font-size: 1.25rem;
-        line-height: 1.3;
-    }
-}
-
-
+body[data-page="home"] #bandas .grade-curta .card-body{padding-top:2.6rem}
+body[data-page="home"] #bandas .grade-curta .card-gal img{object-fit:contain;max-height:15rem}
 /* VDV LAB - Home V6: busca compacta */
 
 @media (max-width: 1279px) {
@@ -1888,4 +1834,34 @@ body[data-page="home"] #vdv-c-toggle {
     ) .card-price small {
         display: block;
     }
+}
+
+body[data-page="home"] main > .hero.w9-hero {
+  margin-top:.75rem; padding:clamp(.85rem,1.6vw,1.4rem);
+  border-radius:1rem; border-top:4px solid var(--vdv-primary);
+  height:auto; min-height:0;
+}
+body[data-page="home"] main .hero.w9-hero .hero-copy {
+  gap:.45rem 2rem; max-width:none; width:100%; margin:0;
+}
+body[data-page="home"] main .hero.w9-hero h1 {
+  font-size:clamp(1.45rem,2.4vw,2.1rem); letter-spacing:-.035em;
+  line-height:1.14; margin:0;
+}
+body[data-page="home"] main .hero.w9-hero .hero-sub {margin:0;line-height:1.4}
+body[data-page="home"] main .hero.w9-hero #quick-terms {margin:0}
+body[data-page="home"] main #atalhos-categorias {margin:.65rem 0 0;padding:0}
+body[data-page="home"] main #chips-atalhos .chip {min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:960px){
+  body[data-page="home"] main .hero.w9-hero .hero-copy {
+    display:grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    grid-template-areas:"title search" "subtitle search" "quick quick";
+  }
+  body[data-page="home"] main .hero-copy h1 {grid-area:title}
+  body[data-page="home"] main .hero-copy .hero-sub {grid-area:subtitle}
+  body[data-page="home"] main .hero-copy #search-form {grid-area:search;align-self:center;margin:0;width:100%;max-width:none}
+  body[data-page="home"] main .hero-copy #quick-terms {grid-area:quick}
+}
+@media(min-width:561px) and (max-width:719px){
+  body[data-page="home"] .topbar .topnav {display:none}
 }

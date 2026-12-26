@@ -1130,6 +1130,26 @@
           track("abrir_categoria", { categoria_slug: b.slug, event_category: "navegacao" });
         });
         chipsEl.appendChild(atalho);
+      });
+
+      // A ordem vem do exportador. Intercalar categorias sem repetir ofertas.
+      var compacta = products.length <= 12 && list.length > 0;
+      var secoes = list;
+      if (compacta) {
+        var filas = list.map(function (b) {
+          return Array.from(new Set((homePreviews[b.slug] || []).concat(b.products || [])));
+        });
+        var ordem = new Set();
+        for (var pos = 0; pos < products.length; pos++) {
+          filas.forEach(function (fila) {
+            if (id2p[fila[pos]]) ordem.add(fila[pos]);
+          });
+        }
+        products.forEach(function (p) { ordem.add(p.id); });
+        secoes = [{name: "Produtos disponíveis", slug: "catalogo", total: ordem.size,
+                   products: Array.from(ordem)}];
+      }
+      secoes.forEach(function (b) {
         var sec = document.createElement("div");
         sec.className = "banda";
         sec.id = "banda-" + b.slug;
@@ -1139,11 +1159,11 @@
         var meta = document.createElement("p");
         meta.className = "card-meta";
         meta.textContent = b.total + (b.total === 1 ? " anúncio" : " anúncios");
-        if (b.slug !== "sem_categoria") {
+        if (compacta || b.slug !== "sem_categoria") {
           // "ver tudo" reusa a página estática da categoria (decisão 6 —
           // página existe: banda >= 1 => grupo >= 1 => category_pages inclui).
           var verTudo = document.createElement("a");
-          verTudo.href = "categoria/" + encodeURIComponent(b.slug) + "/";
+          verTudo.href = compacta ? "explorar/" : "categoria/" + encodeURIComponent(b.slug) + "/";
           verTudo.textContent = "Ver tudo";
           verTudo.setAttribute(
             "aria-label", "Ver tudo em " + b.name
@@ -1154,7 +1174,7 @@
         var grid = document.createElement("div");
         grid.className = "grid";
         // W6: só o 1º card da 1ª banda é o LCP da home (fetchpriority=high).
-        var homeIds =
+        var homeIds = compacta ? b.products :
           Object.prototype.hasOwnProperty.call(
             homePreviews, b.slug
           )
@@ -1166,6 +1186,7 @@
           if (p) grid.appendChild(cardEl(p, { novo: true, lcp: !lcpUsado }));
           lcpUsado = true;
         });
+        if (grid.childElementCount < 4) grid.classList.add("grade-curta");
         sec.appendChild(grid);
         bandasEl.appendChild(sec);
       });
