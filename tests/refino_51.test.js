@@ -14,7 +14,7 @@ const css = fs.readFileSync(path.join(root, "assets", "css", "vdv.css"), "utf8")
 //    é o convite da primeira dobra; o redesign 10/10 fica no histórico.
 assert(html.includes("O que você procura?"),
   "1. chamada do Alison (redesign)");
-assert(html.includes("Produtos e fornecedores locais."),
+assert(html.includes("Descubra o comércio de Monte Sião e região. Fale direto com quem anuncia."),
   "1a. sub do redesign");
 
 // 2. §9: CTA "Explorar ofertas" REMOVIDO (busca + grid já exercem a função).

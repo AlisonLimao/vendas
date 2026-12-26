@@ -27,7 +27,7 @@ assert(/body\[data-page="home"\] main > section > h2::before/.test(css),
 assert(css.split("h2::before").length === 2, "3a. uma só regra de assinatura");
 
 // 4. §22: tinta ciano extremamente pálida apenas na faixa de vitrines.
-assert(/#section-vitrines\s*\{[\s\S]{0,200}rgba\(37, 99, 235, \.04\)/.test(css),
+assert(/#section-vitrines\s*\{[\s\S]{0,200}var\(--vdv-accent-soft\)/.test(css),
   "4. vitrines com tinta quase imperceptível");
 assert(!/background:\s*#1e3a8a/.test(css.replace(/--vdv-primary[^;]*;/g, "--vdv-primary")),
   "4a. nenhuma faixa azul forte nova");

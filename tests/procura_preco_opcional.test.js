@@ -45,7 +45,7 @@ assert(exportador.includes("if price_max is not None:"),
   "1b. exportador omite price_max quando None");
 assert(exportador.includes('if price_max is not None:'),
   "1b. price_max só entra no JSON com valor");
-assert(exportador.includes('        if price_min is not None:\n            procura["price_min"] = f"{price_min:.2f}"'),
+assert(exportador.replace(/\r\n?/g, "\n").includes('    if price_max is not None:\n        procura["price_max"] = f"{price_max:.2f}"\n        if price_min is not None:\n            procura["price_min"] = f"{price_min:.2f}"'),
   "1b. price_min só entra sob price_max (JSON nunca tergiversa o teto)");
 
 // --- 3. navegação (destino dinâmico) ---------------------------------------- #

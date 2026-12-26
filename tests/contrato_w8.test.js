@@ -31,7 +31,7 @@ function assert(cond, msg) {
 
 /* ── W8-1 · Hero: título/subtítulo curtos ────────────────────────────────── */
 assert(home.includes("O que você procura?"), "W8-1a. h1 da primeira dobra é a pergunta de busca");
-assert(home.includes("Produtos e fornecedores locais."), "W8-1b. subtítulo do herói");
+assert(home.includes("Descubra o comércio de Monte Sião e região. Fale direto com quem anuncia."), "W8-1b. subtítulo do herói");
 /* ── W8-2 · Campo de busca grande com ícone e BOTÃO, envio → Explorar ────── */
 assert(/<form[^>]+id="search-form"[^>]+action="explorar\/"[^>]+method="get"[\s\S]*?id="search"/.test(home),
   "W8-2a. campo de busca é um form GET nativo para /explorar/ (mecanismo existente)");
