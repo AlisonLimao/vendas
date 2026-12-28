@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-27T13:29:33Z",
+  "generated_at": "2026-12-28T10:13:09Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 11,
+  "total": 2,
   "products": [
     {
       "id": "898e0170-58f7-44dd-b9f7-a415f40e64df",
@@ -52,367 +52,6 @@
       }
     },
     {
-      "id": "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
-      "title": "Kit de Enfeites Natalinos com Bandeja – Impressão 3D",
-      "description": "Kit decorativo natalino produzido por impressão 3D, composto por enfeites coloridos acompanhados de bandeja. Ideal para decorar mesas, aparadores e ambientes, trazendo charme e alegria às celebrações de Natal. Disponível em duas versões: bandeja com 3 enfeites por R$ 60,00 ou com 4 enfeites por R$ 70,00. Produzido sob encomenda, com prazo de fabricação de 5 dias.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "70.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "sob_pedido",
-      "quantity": 1,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/14d5a86d-7f29-43b0-98e2-d152e843f5d4.jpg",
-      "images": [
-        "assets/products/14d5a86d-7f29-43b0-98e2-d152e843f5d4.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/14d5a86d-7f29-43b0-98e2-d152e843f5d4.webp",
-      "sale_unit": "unidade",
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Kit%20de%20Enfeites%20Natalinos%20com%20Bandeja%20%E2%80%93%20Impress%C3%A3o%203D%22%0APre%C3%A7o%3A%20R%24%2070%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/14d5a86d-7f29-43b0-98e2-d152e843f5d4/"
-      }
-    },
-    {
-      "id": "7d7bf748-7680-4946-9cda-363756782a68",
-      "title": "Guitarrista – Miniatura Decorativa 3D",
-      "description": "Miniatura decorativa de guitarrista produzida por impressão 3D, inspirada na paixão pela música. Ideal para músicos, colecionadores e amantes da guitarra. Uma peça diferenciada para decorar estúdios, escritórios, estantes e espaços musicais, além de ser uma opção criativa para presentear. Produzida sob encomenda, com prazo de fabricação de 5 dias.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "80.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "sob_pedido",
-      "quantity": 1,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/7d7bf748-7680-4946-9cda-363756782a68.jpg",
-      "images": [
-        "assets/products/7d7bf748-7680-4946-9cda-363756782a68.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/7d7bf748-7680-4946-9cda-363756782a68.webp",
-      "sale_unit": "unidade",
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Guitarrista%20%E2%80%93%20Miniatura%20Decorativa%203D%22%0APre%C3%A7o%3A%20R%24%2080%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/7d7bf748-7680-4946-9cda-363756782a68/"
-      }
-    },
-    {
-      "id": "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
-      "title": "Stitch – Miniatura 3D",
-      "description": "Miniatura decorativa do Stitch, personagem carismático do universo Lilo & Stitch, produzida por impressão 3D com acabamento colorido. Ideal para fãs, colecionadores e amantes da cultura geek. Uma opção divertida para decorar quartos, estantes e espaços personalizados ou presentear alguém especial. Produzida sob encomenda, com prazo de fabricação de 5 dias.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "90.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "sob_pedido",
-      "quantity": 1,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/b6bb969a-5723-40f6-bd63-23168cdc2b7f.jpg",
-      "images": [
-        "assets/products/b6bb969a-5723-40f6-bd63-23168cdc2b7f.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/b6bb969a-5723-40f6-bd63-23168cdc2b7f.webp",
-      "sale_unit": "unidade",
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Stitch%20%E2%80%93%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2090%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/b6bb969a-5723-40f6-bd63-23168cdc2b7f/"
-      }
-    },
-    {
-      "id": "e010c367-99d7-40b0-9053-301266410036",
-      "title": "Pikachu – Miniatura 3D",
-      "description": "Miniatura decorativa do Pikachu, um dos personagens mais queridos do universo Pokémon. Produzida por impressão 3D, é uma ótima opção para fãs, colecionadores e amantes da cultura geek. Ideal para decorar mesas, estantes, quartos e espaços gamers ou presentear alguém especial. Produzida sob encomenda, com prazo de fabricação de 5 dias.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "45.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "sob_pedido",
-      "quantity": 1,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/e010c367-99d7-40b0-9053-301266410036.jpg",
-      "images": [
-        "assets/products/e010c367-99d7-40b0-9053-301266410036.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/e010c367-99d7-40b0-9053-301266410036.webp",
-      "sale_unit": "unidade",
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Pikachu%20%E2%80%93%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2045%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/e010c367-99d7-40b0-9053-301266410036/"
-      }
-    },
-    {
-      "id": "533b1624-3810-4417-8442-b1cfbad73f00",
-      "title": "Presépio Natalino – Impressão 3D",
-      "description": "Presépio natalino produzido por impressão 3D em peça única, representando o nascimento de Jesus e o verdadeiro significado do Natal. Ideal para decorar ambientes, compor espaços religiosos ou presentear pessoas especiais. Uma peça que reúne fé, tradição e espiritualidade na decoração natalina. Produzida sob encomenda, com prazo de fabricação de 5 dias.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "40.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "sob_pedido",
-      "quantity": 1,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/533b1624-3810-4417-8442-b1cfbad73f00.jpg",
-      "images": [
-        "assets/products/533b1624-3810-4417-8442-b1cfbad73f00.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/533b1624-3810-4417-8442-b1cfbad73f00.webp",
-      "sale_unit": "unidade",
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Pres%C3%A9pio%20Natalino%20%E2%80%93%20Impress%C3%A3o%203D%22%0APre%C3%A7o%3A%20R%24%2040%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/533b1624-3810-4417-8442-b1cfbad73f00/"
-      }
-    },
-    {
-      "id": "e354fd78-5de7-4c88-91f7-53838cbea7de",
-      "title": "São Francisco de Assis - Escultura 3D",
-      "description": "Escultura de São Francisco de Assis produzida por impressão 3D, representando sua devoção, humildade e amor pela natureza. Uma peça decorativa com significado religioso, ideal para compor ambientes, altares e cantinhos de oração ou presentear pessoas especiais. Produzida sob encomenda, com prazo de fabricação de 5 dias após a confirmação do pedido.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "60.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "sob_pedido",
-      "quantity": 1,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg",
-      "images": [
-        "assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/e354fd78-5de7-4c88-91f7-53838cbea7de.webp",
-      "sale_unit": "unidade",
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22S%C3%A3o%20Francisco%20de%20Assis%20-%20Escultura%203D%22%0APre%C3%A7o%3A%20R%24%2060%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/e354fd78-5de7-4c88-91f7-53838cbea7de/"
-      }
-    },
-    {
-      "id": "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
-      "title": "Nossa Senhora Aparecida - Miniatura 3D",
-      "description": "Miniatura de Nossa Senhora Aparecida em posição sentada, com mãos unidas em oração, manto azul e detalhes dourados. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Ideal para decorar prateleiras, mesas e cantinhos de oração, presentear pessoas especiais ou oferecer como lembrança religiosa. Uma delicada representação de fé, devoção e proteção.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "10.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "pronta_entrega",
-      "quantity": 20,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg",
-      "images": [
-        "assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.webp",
-      "sale_unit": "unidade",
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Nossa%20Senhora%20Aparecida%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f/"
-      }
-    },
-    {
-      "id": "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
-      "title": "Jesus Sentado - Miniatura 3D",
-      "description": "Miniatura de Jesus em posição sentada, com túnica branca, faixa vermelha e expressão acolhedora. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Seu formato permite decorar bordas de prateleiras, mesas, nichos e cantinhos de oração. Uma delicada representação de fé, amor e esperança, ideal para presentear ou trazer significado à decoração.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "10.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "pronta_entrega",
-      "quantity": 20,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63.jpg",
-      "images": [
-        "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63.jpg",
-        "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp",
-      "sale_unit": "unidade",
-      "image_thumbs": [
-        "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp",
-        "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.webp"
-      ],
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Jesus%20Sentado%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/1c69d7b1-4228-4d13-b215-67edfcd0bb63/"
-      }
-    },
-    {
-      "id": "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba",
-      "title": "Jesus Bom Pastor - Miniatura 3D",
-      "description": "Miniatura de Jesus Bom Pastor, representado com uma ovelhinha nos braços, simbolizando amor, cuidado e proteção. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Ideal para decoração de pequenos espaços, cantinhos de oração, lembrancinhas religiosas ou para presentear alguém especial. Uma delicada representação de fé e carinho.",
-      "category": {
-        "slug": "impressao_3d",
-        "name": "Impressão 3D",
-        "group": {
-          "slug": "impressao_3d",
-          "name": "Impressão 3D"
-        }
-      },
-      "price": "10.00",
-      "minimum_order": 1,
-      "offer_type": "varejo",
-      "availability": "pronta_entrega",
-      "quantity": 20,
-      "days_since_confirmation": 13,
-      "seller_name": "Imprima 3D",
-      "city": "Monte Sião",
-      "state": "MG",
-      "image": "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.jpg",
-      "images": [
-        "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.jpg",
-        "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba-2.jpg"
-      ],
-      "publication_mode": "assisted_for_third_party",
-      "is_new": false,
-      "image_thumb": "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.webp",
-      "sale_unit": "unidade",
-      "image_thumbs": [
-        "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.webp",
-        "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba-2.webp"
-      ],
-      "offer_owner_name": "Imprima 3D",
-      "authorization_confirmed": true,
-      "supplier_slug": "imprima-3d",
-      "supplier_official": false,
-      "commercial_contact": {
-        "tipo": "whatsapp",
-        "nome": "Imprima 3D",
-        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Jesus%20Bom%20Pastor%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba/"
-      }
-    },
-    {
       "id": "b39c71aa-4170-4ad2-abf6-868815fa016d",
       "title": "Blusa Feminina em Tricô Meia Malha com Estampa de Ursinho",
       "description": "Estilo, conforto e personalidade em uma peça cheia de charme! Blusa feminina em tricô com textura canelada, mangas curtas, gola redonda e acabamento ajustado na barra. Disponível em duas versões com estampas de ursinho, que trazem um toque moderno e descontraído. Perfeita para combinar com jeans, shorts ou saias, criando looks casuais e estilosos para o dia a dia, passeios e momentos especiais. Modelos disponíveis em quantidade limitada!",
@@ -429,7 +68,7 @@
       "offer_type": "varejo",
       "availability": "pronta_entrega",
       "quantity": 50,
-      "days_since_confirmation": 9,
+      "days_since_confirmation": 10,
       "seller_name": "Ana Maria",
       "city": "Monte Sião",
       "state": "MG",
@@ -472,18 +111,9 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 10,
+      "total": 1,
       "products": [
-        "898e0170-58f7-44dd-b9f7-a415f40e64df",
-        "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
-        "7d7bf748-7680-4946-9cda-363756782a68",
-        "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
-        "e010c367-99d7-40b0-9053-301266410036",
-        "533b1624-3810-4417-8442-b1cfbad73f00",
-        "e354fd78-5de7-4c88-91f7-53838cbea7de",
-        "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
-        "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
-        "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
+        "898e0170-58f7-44dd-b9f7-a415f40e64df"
       ]
     }
   ],
@@ -502,14 +132,9 @@
       },
       {
         "slug": "impressao_3d",
-        "total": 10,
+        "total": 1,
         "products": [
-          "898e0170-58f7-44dd-b9f7-a415f40e64df",
-          "14d5a86d-7f29-43b0-98e2-d152e843f5d4",
-          "7d7bf748-7680-4946-9cda-363756782a68",
-          "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
-          "e010c367-99d7-40b0-9053-301266410036",
-          "533b1624-3810-4417-8442-b1cfbad73f00"
+          "898e0170-58f7-44dd-b9f7-a415f40e64df"
         ]
       }
     ]
@@ -518,7 +143,7 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 10
+      "total": 1
     },
     {
       "slug": "saldos_e_ponta_de_estoque",
