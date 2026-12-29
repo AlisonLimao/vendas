@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T10:13:09Z",
+  "generated_at": "2026-12-29T01:31:04Z",
   "bot_username": "vitrine_vendasbot",
-  "total": 2,
+  "total": 12,
   "products": [
     {
       "id": "898e0170-58f7-44dd-b9f7-a415f40e64df",
@@ -20,7 +20,7 @@
       "offer_type": "varejo",
       "availability": "pronta_entrega",
       "quantity": 10,
-      "days_since_confirmation": 2,
+      "days_since_confirmation": 3,
       "seller_name": "Imprima 3D",
       "city": "Monte Sião",
       "state": "MG",
@@ -52,6 +52,385 @@
       }
     },
     {
+      "id": "7d7bf748-7680-4946-9cda-363756782a68",
+      "title": "Guitarrista – Miniatura Decorativa 3D",
+      "description": "Miniatura decorativa de guitarrista produzida por impressão 3D, inspirada na paixão pela música. Ideal para músicos, colecionadores e amantes da guitarra. Uma peça diferenciada para decorar estúdios, escritórios, estantes e espaços musicais, além de ser uma opção criativa para presentear. Produzida sob encomenda, com prazo de fabricação de 5 dias.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "80.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "sob_pedido",
+      "quantity": 1,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/7d7bf748-7680-4946-9cda-363756782a68.jpg",
+      "images": [
+        "assets/products/7d7bf748-7680-4946-9cda-363756782a68.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/7d7bf748-7680-4946-9cda-363756782a68.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Guitarrista%20%E2%80%93%20Miniatura%20Decorativa%203D%22%0APre%C3%A7o%3A%20R%24%2080%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/7d7bf748-7680-4946-9cda-363756782a68/"
+      }
+    },
+    {
+      "id": "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
+      "title": "Stitch – Miniatura 3D",
+      "description": "Miniatura decorativa do Stitch, personagem carismático do universo Lilo & Stitch, produzida por impressão 3D com acabamento colorido. Ideal para fãs, colecionadores e amantes da cultura geek. Uma opção divertida para decorar quartos, estantes e espaços personalizados ou presentear alguém especial. Produzida sob encomenda, com prazo de fabricação de 5 dias.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "90.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "sob_pedido",
+      "quantity": 1,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/b6bb969a-5723-40f6-bd63-23168cdc2b7f.jpg",
+      "images": [
+        "assets/products/b6bb969a-5723-40f6-bd63-23168cdc2b7f.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/b6bb969a-5723-40f6-bd63-23168cdc2b7f.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Stitch%20%E2%80%93%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2090%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/b6bb969a-5723-40f6-bd63-23168cdc2b7f/"
+      }
+    },
+    {
+      "id": "e010c367-99d7-40b0-9053-301266410036",
+      "title": "Pikachu – Miniatura 3D",
+      "description": "Miniatura decorativa do Pikachu, um dos personagens mais queridos do universo Pokémon. Produzida por impressão 3D, é uma ótima opção para fãs, colecionadores e amantes da cultura geek. Ideal para decorar mesas, estantes, quartos e espaços gamers ou presentear alguém especial. Produzida sob encomenda, com prazo de fabricação de 5 dias.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "45.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "sob_pedido",
+      "quantity": 1,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/e010c367-99d7-40b0-9053-301266410036.jpg",
+      "images": [
+        "assets/products/e010c367-99d7-40b0-9053-301266410036.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/e010c367-99d7-40b0-9053-301266410036.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Pikachu%20%E2%80%93%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2045%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/e010c367-99d7-40b0-9053-301266410036/"
+      }
+    },
+    {
+      "id": "e354fd78-5de7-4c88-91f7-53838cbea7de",
+      "title": "São Francisco de Assis - Escultura 3D",
+      "description": "Escultura de São Francisco de Assis produzida por impressão 3D, representando sua devoção, humildade e amor pela natureza. Uma peça decorativa com significado religioso, ideal para compor ambientes, altares e cantinhos de oração ou presentear pessoas especiais. Produzida sob encomenda, com prazo de fabricação de 5 dias após a confirmação do pedido.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "60.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "sob_pedido",
+      "quantity": 1,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg",
+      "images": [
+        "assets/products/e354fd78-5de7-4c88-91f7-53838cbea7de.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/e354fd78-5de7-4c88-91f7-53838cbea7de.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22S%C3%A3o%20Francisco%20de%20Assis%20-%20Escultura%203D%22%0APre%C3%A7o%3A%20R%24%2060%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/e354fd78-5de7-4c88-91f7-53838cbea7de/"
+      }
+    },
+    {
+      "id": "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
+      "title": "Nossa Senhora Aparecida - Miniatura 3D",
+      "description": "Miniatura de Nossa Senhora Aparecida em posição sentada, com mãos unidas em oração, manto azul e detalhes dourados. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Ideal para decorar prateleiras, mesas e cantinhos de oração, presentear pessoas especiais ou oferecer como lembrança religiosa. Uma delicada representação de fé, devoção e proteção.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "10.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg",
+      "images": [
+        "assets/products/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f.webp",
+      "sale_unit": "unidade",
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Nossa%20Senhora%20Aparecida%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f/"
+      }
+    },
+    {
+      "id": "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
+      "title": "Jesus Sentado - Miniatura 3D",
+      "description": "Miniatura de Jesus em posição sentada, com túnica branca, faixa vermelha e expressão acolhedora. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Seu formato permite decorar bordas de prateleiras, mesas, nichos e cantinhos de oração. Uma delicada representação de fé, amor e esperança, ideal para presentear ou trazer significado à decoração.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "10.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63.jpg",
+      "images": [
+        "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63.jpg",
+        "assets/products/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp",
+      "sale_unit": "unidade",
+      "image_thumbs": [
+        "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63.webp",
+        "assets/products/thumb/1c69d7b1-4228-4d13-b215-67edfcd0bb63-2.webp"
+      ],
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Jesus%20Sentado%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/1c69d7b1-4228-4d13-b215-67edfcd0bb63/"
+      }
+    },
+    {
+      "id": "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba",
+      "title": "Jesus Bom Pastor - Miniatura 3D",
+      "description": "Miniatura de Jesus Bom Pastor, representado com uma ovelhinha nos braços, simbolizando amor, cuidado e proteção. Produzida por impressão 3D, possui 5 cm de altura e acabamento colorido. Ideal para decoração de pequenos espaços, cantinhos de oração, lembrancinhas religiosas ou para presentear alguém especial. Uma delicada representação de fé e carinho.",
+      "category": {
+        "slug": "impressao_3d",
+        "name": "Impressão 3D",
+        "group": {
+          "slug": "impressao_3d",
+          "name": "Impressão 3D"
+        }
+      },
+      "price": "10.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 20,
+      "days_since_confirmation": 0,
+      "seller_name": "Imprima 3D",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.jpg",
+      "images": [
+        "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.jpg",
+        "assets/products/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba-2.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.webp",
+      "sale_unit": "unidade",
+      "image_thumbs": [
+        "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba.webp",
+        "assets/products/thumb/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba-2.webp"
+      ],
+      "offer_owner_name": "Imprima 3D",
+      "authorization_confirmed": true,
+      "supplier_slug": "imprima-3d",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Imprima 3D",
+        "link": "https://wa.me/5535992031487?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Jesus%20Bom%20Pastor%20-%20Miniatura%203D%22%0APre%C3%A7o%3A%20R%24%2010%2C00%20/%20un%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba/"
+      }
+    },
+    {
+      "id": "9d637742-af37-419b-9e16-727f5829591c",
+      "title": "Banana Prata Caipira R$ 5,00 a dúzia!",
+      "description": "Bananas com diferentes pontos de maturação, das verdinhas às amarelinhas, para você escolher conforme sua preferência. Ideais para o consumo diário, lanches e receitas caseiras.\n\nE aqui a venda ainda é por dúzia!\n\nEncontre na Quitanda Toninho e Ana.\n\n📍 Av. Guatemala, 149 — Jardim América, Monte Sião/MG.",
+      "category": {
+        "slug": "frutas_e_derivados",
+        "name": "Frutas e Derivados",
+        "group": {
+          "slug": "frutas_e_derivados",
+          "name": "Frutas e Derivados"
+        }
+      },
+      "price": "5.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 10,
+      "days_since_confirmation": 0,
+      "seller_name": "Quitanda Toninho e ana",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/9d637742-af37-419b-9e16-727f5829591c.jpg",
+      "images": [
+        "assets/products/9d637742-af37-419b-9e16-727f5829591c.jpg",
+        "assets/products/9d637742-af37-419b-9e16-727f5829591c-2.jpg",
+        "assets/products/9d637742-af37-419b-9e16-727f5829591c-3.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/9d637742-af37-419b-9e16-727f5829591c.webp",
+      "sale_unit": "duzia",
+      "image_thumbs": [
+        "assets/products/thumb/9d637742-af37-419b-9e16-727f5829591c.webp",
+        "assets/products/thumb/9d637742-af37-419b-9e16-727f5829591c-2.webp",
+        "assets/products/thumb/9d637742-af37-419b-9e16-727f5829591c-3.webp"
+      ],
+      "offer_owner_name": "Quitanda Toninho e ana",
+      "authorization_confirmed": true,
+      "supplier_slug": "quitanda-toninho-e-ana",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Quitanda Toninho e ana",
+        "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Banana%20Prata%20Caipira%20R%24%205%2C00%20a%20d%C3%BAzia%21%22%0APre%C3%A7o%3A%20R%24%205%2C00%20/%20dz%20%28m%C3%ADn.%201%20dz%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/9d637742-af37-419b-9e16-727f5829591c/"
+      }
+    },
+    {
+      "id": "01a1b322-fbe4-4b30-9539-55d3abe2824a",
+      "title": "Banana nanica",
+      "description": "🍌 Banana cultivada sem o uso de agrotóxicos!\n\nCultivada com cuidado e pensando no bem-estar da sua família, nossa banana leva sabor e qualidade para a sua mesa. E o melhor: aqui a venda ainda é por dúzia!\n\nVenha conferir de perto na Quitanda Toninho e Ana!\n\n📍 Av. Guatemala, 149 – Jardim América, Monte Sião/MG.",
+      "category": {
+        "slug": "frutas_e_derivados",
+        "name": "Frutas e Derivados",
+        "group": {
+          "slug": "frutas_e_derivados",
+          "name": "Frutas e Derivados"
+        }
+      },
+      "price": "5.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 10,
+      "days_since_confirmation": 0,
+      "seller_name": "Quitanda Toninho e ana",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/01a1b322-fbe4-4b30-9539-55d3abe2824a.jpg",
+      "images": [
+        "assets/products/01a1b322-fbe4-4b30-9539-55d3abe2824a.jpg",
+        "assets/products/01a1b322-fbe4-4b30-9539-55d3abe2824a-2.jpg",
+        "assets/products/01a1b322-fbe4-4b30-9539-55d3abe2824a-3.jpg",
+        "assets/products/01a1b322-fbe4-4b30-9539-55d3abe2824a-4.jpg",
+        "assets/products/01a1b322-fbe4-4b30-9539-55d3abe2824a-5.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/01a1b322-fbe4-4b30-9539-55d3abe2824a.webp",
+      "sale_unit": "duzia",
+      "image_thumbs": [
+        "assets/products/thumb/01a1b322-fbe4-4b30-9539-55d3abe2824a.webp",
+        "assets/products/thumb/01a1b322-fbe4-4b30-9539-55d3abe2824a-2.webp",
+        "assets/products/thumb/01a1b322-fbe4-4b30-9539-55d3abe2824a-3.webp",
+        "assets/products/thumb/01a1b322-fbe4-4b30-9539-55d3abe2824a-4.webp",
+        "assets/products/thumb/01a1b322-fbe4-4b30-9539-55d3abe2824a-5.webp"
+      ],
+      "offer_owner_name": "Quitanda Toninho e ana",
+      "authorization_confirmed": true,
+      "supplier_slug": "quitanda-toninho-e-ana",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Quitanda Toninho e ana",
+        "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Banana%20nanica%22%0APre%C3%A7o%3A%20R%24%205%2C00%20/%20dz%20%28m%C3%ADn.%201%20dz%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/01a1b322-fbe4-4b30-9539-55d3abe2824a/"
+      }
+    },
+    {
       "id": "b39c71aa-4170-4ad2-abf6-868815fa016d",
       "title": "Blusa Feminina em Tricô Meia Malha com Estampa de Ursinho",
       "description": "Estilo, conforto e personalidade em uma peça cheia de charme! Blusa feminina em tricô com textura canelada, mangas curtas, gola redonda e acabamento ajustado na barra. Disponível em duas versões com estampas de ursinho, que trazem um toque moderno e descontraído. Perfeita para combinar com jeans, shorts ou saias, criando looks casuais e estilosos para o dia a dia, passeios e momentos especiais. Modelos disponíveis em quantidade limitada!",
@@ -68,7 +447,7 @@
       "offer_type": "varejo",
       "availability": "pronta_entrega",
       "quantity": 50,
-      "days_since_confirmation": 10,
+      "days_since_confirmation": 11,
       "seller_name": "Ana Maria",
       "city": "Monte Sião",
       "state": "MG",
@@ -97,23 +476,93 @@
         "nome": "Ana Maria",
         "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Blusa%20Feminina%20em%20Tric%C3%B4%20Meia%20Malha%20com%20Estampa%20de%20Ursinho%22%0APre%C3%A7o%3A%20R%24%2015%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/b39c71aa-4170-4ad2-abf6-868815fa016d/"
       }
+    },
+    {
+      "id": "756a65fa-5fed-4724-8010-81e08651ac46",
+      "title": "Saia Longa Feminina em Tricô com Detalhes Vazados",
+      "description": "Elegância e leveza em uma peça versátil! Saia longa em malha de tricô, com cós ajustado, detalhe franzido e caimento fluido que valoriza o movimento. O acabamento com desenhos vazados na barra traz um charme especial. Perfeita para combinar com regatas, blusas básicas ou croppeds, criando looks para passeios, viagens e ocasiões casuais. Últimas 3 peças disponíveis, saldo de estoque sem defeitos.",
+      "category": {
+        "slug": "saldo_sem_defeitos",
+        "name": "Saldo sem defeitos",
+        "group": {
+          "slug": "saldos_e_ponta_de_estoque",
+          "name": "Saldos e ponta de estoque"
+        }
+      },
+      "price": "20.00",
+      "minimum_order": 1,
+      "offer_type": "varejo",
+      "availability": "pronta_entrega",
+      "quantity": 3,
+      "days_since_confirmation": 0,
+      "seller_name": "Ana Maria",
+      "city": "Monte Sião",
+      "state": "MG",
+      "image": "assets/products/756a65fa-5fed-4724-8010-81e08651ac46.jpg",
+      "images": [
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-2.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-3.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-4.jpg",
+        "assets/products/756a65fa-5fed-4724-8010-81e08651ac46-5.jpg"
+      ],
+      "publication_mode": "assisted_for_third_party",
+      "is_new": false,
+      "image_thumb": "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46.webp",
+      "image_thumbs": [
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-2.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-3.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-4.webp",
+        "assets/products/thumb/756a65fa-5fed-4724-8010-81e08651ac46-5.webp"
+      ],
+      "offer_owner_name": "Ana Maria",
+      "authorization_confirmed": true,
+      "condition": {
+        "subtype": "saldo_sem_defeitos",
+        "subtype_name": "Saldo sem defeitos"
+      },
+      "supplier_slug": "ana-maria-65dc1758",
+      "supplier_official": false,
+      "commercial_contact": {
+        "tipo": "whatsapp",
+        "nome": "Ana Maria",
+        "link": "https://wa.me/553592688524?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20do%20VDV%20e%20tenho%20interesse%20neste%20produto%3A%0A%0A%22Saia%20Longa%20Feminina%20em%20Tric%C3%B4%20com%20Detalhes%20Vazados%22%0APre%C3%A7o%3A%20R%24%2020%2C00%20%28m%C3%ADn.%201%20un%29%0AVeja%20o%20modelo%3A%20https%3A//vitrinedevenda.com.br/produto/756a65fa-5fed-4724-8010-81e08651ac46/"
+      }
     }
   ],
   "bands": [
     {
       "slug": "saldos_e_ponta_de_estoque",
       "name": "Saldos e ponta de estoque",
-      "total": 1,
+      "total": 2,
       "products": [
-        "b39c71aa-4170-4ad2-abf6-868815fa016d"
+        "b39c71aa-4170-4ad2-abf6-868815fa016d",
+        "756a65fa-5fed-4724-8010-81e08651ac46"
+      ]
+    },
+    {
+      "slug": "frutas_e_derivados",
+      "name": "Frutas e Derivados",
+      "total": 2,
+      "products": [
+        "9d637742-af37-419b-9e16-727f5829591c",
+        "01a1b322-fbe4-4b30-9539-55d3abe2824a"
       ]
     },
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 1,
+      "total": 8,
       "products": [
-        "898e0170-58f7-44dd-b9f7-a415f40e64df"
+        "898e0170-58f7-44dd-b9f7-a415f40e64df",
+        "7d7bf748-7680-4946-9cda-363756782a68",
+        "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
+        "e010c367-99d7-40b0-9053-301266410036",
+        "e354fd78-5de7-4c88-91f7-53838cbea7de",
+        "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f",
+        "1c69d7b1-4228-4d13-b215-67edfcd0bb63",
+        "11cc9f26-2b29-4cc4-a4d0-70f4e4cee7ba"
       ]
     }
   ],
@@ -125,16 +574,30 @@
     "category_previews": [
       {
         "slug": "saldos_e_ponta_de_estoque",
-        "total": 1,
+        "total": 2,
         "products": [
-          "b39c71aa-4170-4ad2-abf6-868815fa016d"
+          "b39c71aa-4170-4ad2-abf6-868815fa016d",
+          "756a65fa-5fed-4724-8010-81e08651ac46"
+        ]
+      },
+      {
+        "slug": "frutas_e_derivados",
+        "total": 2,
+        "products": [
+          "9d637742-af37-419b-9e16-727f5829591c",
+          "01a1b322-fbe4-4b30-9539-55d3abe2824a"
         ]
       },
       {
         "slug": "impressao_3d",
-        "total": 1,
+        "total": 8,
         "products": [
-          "898e0170-58f7-44dd-b9f7-a415f40e64df"
+          "898e0170-58f7-44dd-b9f7-a415f40e64df",
+          "7d7bf748-7680-4946-9cda-363756782a68",
+          "b6bb969a-5723-40f6-bd63-23168cdc2b7f",
+          "e010c367-99d7-40b0-9053-301266410036",
+          "e354fd78-5de7-4c88-91f7-53838cbea7de",
+          "591c5bb8-58b5-41d4-8cd6-dbca43cc9b5f"
         ]
       }
     ]
@@ -143,12 +606,17 @@
     {
       "slug": "impressao_3d",
       "name": "Impressão 3D",
-      "total": 1
+      "total": 8
+    },
+    {
+      "slug": "frutas_e_derivados",
+      "name": "Frutas e Derivados",
+      "total": 2
     },
     {
       "slug": "saldos_e_ponta_de_estoque",
       "name": "Saldos e ponta de estoque",
-      "total": 1
+      "total": 2
     }
   ]
 }
